@@ -1,17 +1,185 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>SibOffice · Поручения</title>
-<style>*{box-sizing:border-box}body{margin:auto;max-width:680px;background:#eef2f3;color:#19303b;font:16px/1.5 system-ui;padding:20px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{font-weight:800;font-size:21px;margin:12px 0 24px}section,article{background:white;border-radius:20px;padding:18px;margin:12px 0}button,input,textarea,select{font:inherit;border:1px solid #d6dee1;border-radius:12px;padding:12px;background:white;color:inherit}input,textarea,select{width:100%;margin:6px 0 14px}button{cursor:pointer;font-weight:600}button.primary{background:#c2f087;border:none}small{color:#48616b}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}h2{font-size:19px;margin:6px 0 12px}.job{display:block;text-align:left;width:100%;margin:8px 0;overflow-wrap:anywhere}#notice{color:#953519}</style>
-<header>SibOffice <small id="statusLine">Вход с телефона</small></header>
-<p id="notice" role="alert"></p>
-<section id="login"><h2>Подключение к компьютеру</h2><form id="form"><label>Код владельца из Cloud.cmd<input id="pin" type="password" required autocomplete="off"></label><button class="primary">Подключиться</button></form></section>
-<main hidden id="panel"><nav><button id="back">Поручения</button><button onclick="location.reload()">Выйти</button></nav>
-<section id="compose"><select id="who" aria-label="Сотрудник"></select><textarea id="task" rows="4" placeholder="Что поручить?" maxlength="6000"></textarea><nav><small>Марк сам подключит отделы</small><button class="primary" id="send">Поручить</button></nav></section>
-<div id="items"></div><article hidden id="view"><h2 id="heading"></h2><small id="phase"></small><nav id="controls"></nav><p id="failure"></p><pre id="result"></pre></article></main>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'"><title>Сибтехникс · Личный офис</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c2b36;background:#f3f5f6;font:15px Arial,sans-serif;--ink:#1c2b36;--lime:#c0ef82;--line:#dee4e6;--muted:#60717d}button,input,textarea,select{font:inherit;color:inherit}button{background:white;border:1px solid var(--line);border-radius:11px;padding:11px 14px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}button:disabled{opacity:.5;cursor:default}button:hover:enabled{filter:brightness(.955);border-color:#94a6ad}svg{flex-shrink:0;vertical-align:middle}header,.row,.inline{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{height:74px;padding:0 3vw;background:white;border-bottom:1px solid var(--line)}.brand{font-size:18px;font-weight:900;letter-spacing:-.6px}.logo{background:var(--ink);border-radius:11px;width:40px;height:40px;display:flex;justify-content:center;align-items:end;gap:3px;padding-bottom:10px}.logo i{background:var(--lime);width:5px;height:11px;transform:skewY(-20deg)}i:nth-child(2){height:16px}i:nth-child(3){height:21px}.muted,small{color:var(--muted);font-size:13px;font-weight:400;line-height:1.55}.tag{border-left:1px solid #d6dcde;padding-left:14px;letter-spacing:.4px}.avatar{background:#e8ede7;border-radius:50%;width:39px;height:39px;display:grid;place-items:center;font-weight:bold}.light{background:transparent;border-color:transparent;padding:7px;font-size:14px}.dot{background:#4b9d65;display:inline-block;width:8px;height:8px;border-radius:50%}main{max-width:1700px;margin:0 auto;padding:24px 3vw;display:grid;grid-template-columns: minmax(0,1.9fr) minmax(375px,1fr);gap:20px}section{border:1px solid var(--line);border-radius:23px;background:#fff;overflow:hidden}.map{background:radial-gradient(#bac7cb85 .85px,transparent 1px) 0 0/19px 19px,#e6ecef;display:flex;flex-direction:column;justify-content:space-between}.top{padding:24px 26px 0}.over{font-size:11px;color:#5a6c76;letter-spacing:1.5px;font-weight:700;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1.3px}h2{font-size:23px;letter-spacing:-.7px}h3{font-size:17px;letter-spacing:-.3px}.stage{position:relative;width:100%;margin:auto;max-width:1060px}.stage>svg{width:100%;display:block;overflow:visible}.pin{position:absolute;transform:translate(-50%,-100%);box-shadow:0 4px 12px #2037401c;border:0;border-radius:20px;font-size:14px;padding:8px 14px}.pin:after{content:'';position:absolute;bottom:-4px;left:46%;background:inherit;width:10px;height:10px;transform:rotate(45deg)}.pin.active{color:var(--lime);background:var(--ink)}.active .dot{background:var(--lime)}.staff{cursor:pointer}.staff:hover{filter:brightness(1.09)}.breath{animation:move 3.9s infinite ease-in-out}.blink{animation:blink 5s infinite;transform-origin:center;transform-box:fill-box}@keyframes move{50%{transform:translateY(-3px)}}@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.team{display:grid;grid-template-columns:repeat(3,1fr);background:#ffffffef;padding:8px;border-radius:17px;margin:0 18px 18px;gap:4px}.team button{background:transparent;text-align:left;justify-content:flex-start;border:1px solid transparent;padding:12px}.team button.active{background:#eaf1f3;border-color:#dbe4e6}.team small{display:block;font-size:12px;margin-top:3px}.symbol{display:grid;place-items:center;background:#dae6ef;border-radius:12px;width:40px;height:40px;flex-shrink:0}.c1{background:#d6ecdf}.c2{background:#e5e3fa}
+.panel{display:flex;flex-direction:column;padding:25px;gap:20px}.panel .symbol{width:48px;height:48px}.panel .symbol svg{width:25px;height:25px}hr{border:none;border-top:1px solid var(--line);width:100%;margin:0}.desc,p{line-height:1.5;font-size:14px;color:#586b78}.block{display:grid;gap:9px}.fill{flex:1;align-content:start}.plain{font-size:13px;padding:6px;border:0;background:transparent;color:#486572}.badge{display:inline-flex;align-items:center;color:#45623b;background:#e6f4d8;font-weight:600;border-radius:7px;font-size:12px;padding:5px 9px}.demo{background:#edf1f4;color:#516672}.sheet{border:1px solid var(--line);border-radius:12px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:12px 9px;border-bottom:1px solid #e8eded;white-space:nowrap}th{font-size:12px;background:#f5f7f8;color:#5a6c76;font-weight:500}tr:last-child td{border-bottom:0}td:first-child,th:first-child{text-align:left;max-width:132px;overflow:hidden;text-overflow:ellipsis}.action{width:100%;padding:16px;background:var(--ink);color:#fff;border:0;justify-content:space-between}.action svg{color:var(--lime)}.lime{background:var(--lime);border-color:transparent;color:var(--ink)}.secondary{background:#f4f6f7;border:0;width:100%;padding:13px;font-size:14px}.foot{font-size:12px;color:#687b86;justify-content:center;gap:6px}.foot svg{width:16px}.box{padding:15px;background:#f3f6f7;border-radius:12px}.sum{font-size:29px;font-weight:bold;letter-spacing:-1px;margin:6px 0 14px}.note{font-size:13px;border-left:3px solid #dca642;background:#fff6e5;padding:11px;color:#745227;line-height:1.5;overflow-wrap:anywhere}.ok{background:#eaf6e4;color:#395938;border-color:#85b36a}dialog{border:none;border-radius:20px;width:min(620px,96%);color:inherit;padding:24px}dialog::backdrop{background:#1425327a;backdrop-filter:blur(4px)}dialog form{display:grid;gap:17px}textarea,input,select{width:100%;border:1px solid #c9d3d9;border-radius:10px;background:white;padding:11px;min-width:0}textarea{font:14px/1.6 monospace;white-space:pre;tab-size:12;resize:vertical}#cmd{white-space:pre-wrap;font:15px Arial;line-height:1.5}.wrap{flex-wrap:wrap}#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:14px;border-radius:12px;max-width:90%;z-index:5}#toast:empty{display:none}.error{color:#983421;font-size:14px;overflow-wrap:anywhere}.result .sheet{max-height:290px}.result th{position:sticky;top:0}button:focus-visible,textarea:focus,input:focus{outline:3px solid #629aaf}.panel>*{min-width:0}.panel h2{overflow-wrap:anywhere}.panel .inline{gap:9px}
+@media(min-width:1050px){.map{min-height:calc(100vh - 122px)}.stage{max-width: min(1050px,max(630px,calc((100vh - 308px)*1.40625)))}.panel{min-height:calc(100vh - 122px)}}
+@media(max-width:1130px){.team button{padding:8px}.team .symbol{display:none}.panel{padding:20px}.team{margin:0 12px 12px}.team button{justify-content:center}.team small{font-size:11px}}
+@media(max-width:900px){main{grid-template-columns:1fr;max-width:725px;gap:14px;padding:14px}.tag{display:none}header{height:64px}.top{padding:17px 18px 0}h1{font-size:23px}.team button{text-align:center}.pin{font-size:12px;padding:6px 10px}.stage{margin-top:5px}.avatar{display:none}.brand{font-size:16px}.panel{gap:16px}.logo{width:34px;height:34px;padding-bottom:8px}section{border-radius:18px}}@media(max-width:500px){.team{margin:0 8px 8px;padding:5px;gap:0}.team small{font-size:10px}.team button{font-size:13px;padding:7px 3px}.pin{font-size:11px;padding:5px 8px;gap:5px}.dot{width:6px;height:6px}main{padding:9px}.panel{padding:16px}.brand{gap:7px;font-size:15px}.light{font-size:12px}.top .muted{font-size:12px}.pin:after{width:7px;height:7px;bottom:-3px}td,th{padding:11px 5px}table{font-size:12px}.panel h2{font-size:21px}dialog{padding:17px}.inline{gap:6px}.row{gap:5px}.over{font-size:10px}button{font-size:14px}}
+
+.team{grid-template-columns:repeat(4,1fr)}.team button{padding:10px 8px;gap:8px}.c3{background:#f4dfe2}.files,.entries{max-height:40vh;overflow:auto}.file{display:grid;grid-template-columns:minmax(0,1fr) 120px 30px;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.file select{padding:7px;font-size:13px}.file small,.entry{overflow-wrap:anywhere}.chips{display:flex;gap:6px;flex-wrap:wrap}.stats{font-size:14px}.stats b{text-align:right}#modal{max-height:90dvh}.tools button{background:#fff9;border-color:#dbe4e6;padding:8px 10px}.panel{min-width:0}.tools{gap:6px}.map .stage{margin-block:auto}.pin{z-index:1}.files:empty{display:none}.entries:has(.entry){max-height:52vh}#toast{width:max-content}.panel.result{gap:14px}
+@media(min-width:1131px) and (max-width:1280px){.team .symbol{display:none}.team button{justify-content:center}}
+@media(max-width:600px){.tools button{font-size:12px;padding:6px;gap:4px}.tools svg{width:15px}.team button{padding:9px 0}.team small{font-size:10px}.team button:first-child small{letter-spacing:-.3px}.team{padding:4px}.pin{font-size:10px;padding:4px 7px}.stats{font-size:12px}.stats small{font-size:11px}.top{padding:14px 12px 4px}.top h1{font-size:20px}input,textarea,select{font-size:16px}.brand{font-size:14px}header{padding-inline:10px}.panel h2{font-size:20px}.symbol{max-width:38px;max-height:38px}}
+@media(max-width:365px){.tools svg,.pin .dot{display:none}.team small{font-size:9px}.top h1{font-size:17px}.pin{padding:3px 6px}}
+
+.hrwide{width:min(830px,96%)}#hrReview{gap:20px;overflow-wrap:anywhere}.docrow{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.docrow img{width:100%;max-height:350px;object-fit:contain;background:#eef2f4;border-radius:12px}.docrow details{font-size:13px}.ocrtext{white-space:pre-wrap;max-height:185px;overflow:auto;line-height:1.55}.gridform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:12px 0}.gridform label,#hrReview label{font-size:14px;color:#425563;gap:6px;min-width:0}#hrReview summary{cursor:pointer;color:#274959;font-weight:600;padding:8px 0}.gridform textarea{white-space:pre-wrap;font:15px Arial}.wide{grid-column:1/-1}.toggle{display:flex;align-items:center;gap:10px;background:#eff4f7;padding:15px;border-radius:12px;line-height:1.5}.toggle input{width:18px;height:18px;flex-shrink:0;accent-color:#264331}#modal form,#hrReview,.docrow>*{min-width:0}#modal:has(#hrReview) form{grid-template-columns:minmax(0,1fr)}
+@media(max-width:550px){.gridform,.docrow{grid-template-columns:minmax(0,1fr)}.docrow img{max-height:280px}.hrwide{padding:14px}}
+[hidden],#warning:empty,#activity:empty,#floors:empty{display:none!important}
+#floors,.switch{display:flex;align-items:center;gap:4px;padding:4px;border-radius:13px;background:#edf2f4}
+#floors{align-self:flex-start;margin:16px 24px 6px;background:#ffffffa8}
+#floors button,.switch button{border:0;font-size:13px;padding:10px 14px;background:transparent;color:#4f626e;min-width:0}
+#floors button.on,.switch button.on{background:#20323f;color:white;box-shadow:0 2px 6px #26384620}
+.switch button{flex:1}
+#activity button{background:var(--ink);color:#e7edf1;width:100%;border:0;border-radius:0;padding:14px 24px;justify-content:space-between;font-size:13px;font-weight:500;min-height:44px}
+#activity .dot:not(.off){background:var(--lime)}
+.dot.off,.pin .dot{background:#abb8be}.pin.active .dot{background:#e8eef3}.pin.working .dot{background:#70d359}.pin.waiting .dot{background:#e9bb55}
+.pin.working,.pulse{animation:pulse 1.35s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #a5e46d66}}
+.busy .breath{animation:move .68s infinite ease-in-out}
+.busy .monitor rect:nth-child(n+3){fill:#bcf585;animation:move 1.2s ease-in-out infinite}
+.staff.busy .monitor{animation:glow 1.3s infinite alternate}
+@keyframes glow{100%{filter:drop-shadow(0 0 9px #a3ed76)}}
+.map .stage:has(.busy){transition:transform .35s ease}
+.map:has(#floors button) .stage{max-width:min(100%,max(500px,calc((100vh - 360px)*1.40625)))}
+.top h1{font-size:27px}
+.team button{min-width:0}.team small{line-height:1.2;overflow-wrap:anywhere}
+.panel.assistant{gap:16px}
+#taskInput,#noteInput,.preview,.answer{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.53 Arial,sans-serif}
+#taskInput,#noteInput{padding:14px;resize:vertical;min-height:108px}
+#taskInput::placeholder{color:#75858e}
+.preview,.answer,.job{max-height:37vh;overflow:auto}
+.preview{background:#eff3f5;border-radius:12px;padding:13px;max-height:17vh;font-size:14px}
+.answer{line-height:1.65;padding:0 6px 0 0}
+.chip{padding:7px 10px;border-radius:9px;font-size:12px;color:#405665;background:#f4f7f8;border-color:transparent}
+.remember{font-size:13px;gap:7px;color:#475f6d}.remember input{width:16px;height:16px;flex-shrink:0;accent-color:var(--ink);margin:0}
+.timer{padding:14px 12px;font-size:14px}
+.fine{font-size:12px;line-height:1.4}.job{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:6px;min-width:0;width:100%;text-align:left;font-size:13px;padding:11px 13px}
+.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#526673;font-weight:400}
+.bad{background:#ffe5dd;color:#9e3a25}.empty{font-size:13px;padding:13px;background:#f4f6f7;border-radius:12px}
+#warning button{width:100%;text-align:left;font-size:13px;display:block;font-weight:500}
+#recent,#jobsList,#modal form,.block:has(#recent),#configStatus,#computer{grid-template-columns:minmax(0,1fr)}
+#modal form>*{min-width:0}#jobsList{max-height:56vh;overflow:auto}
+#configStatus select{font-size:13px}summary{cursor:pointer}
+@media(min-width:901px) and (max-height:850px){.panel{gap:13px;padding:19px}.panel.assistant{gap:12px}#taskInput{height:110px}.top{padding-top:16px}#floors{margin-top:10px}.team{margin-bottom:10px}}
+@media(max-width:1100px){#floors{margin:12px auto 10px}#floors button{padding:9px}.top h1{font-size:23px}.team button{justify-content:center}.team .symbol{display:none}}
+@media(max-width:620px){header .inline{gap:3px}header .brand{gap:7px}.brand{font-size:12px}header .light{padding:5px;font-size:11px;gap:3px}#queueButton svg{display:none}#floors{margin:7px auto 10px;gap:0}#floors button{font-size:11px;padding:9px 6px}.top h1{font-size:20px}.team small{font-size:10px}#activity button{font-size:11px;padding:11px 12px}.switch button{padding:9px 5px}#taskInput{font-size:16px}.panel.assistant{gap:12px}.team button span{min-width:0}}
+@media(max-width:380px){header .logo{display:none}#floors button{font-size:10px;padding:8px 4px}.switch button{font-size:12px}.team small{font-size:9px}}
+
+#courier.deliver{animation:deliver 3.8s linear both}
+@keyframes deliver{0%{opacity:0;transform:translate(302px,451px)}8%,92%{opacity:1}50%{transform:translate(450px,525px)}100%{opacity:0;transform:translate(598px,451px)}}
+.step{transform-origin:0 -24px;animation:walk .44s ease-in-out infinite alternate}.leg1{animation-delay:-.44s}
+@keyframes walk{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+#floors:empty{display:none}.job{min-height:66px}.block.entries{grid-auto-rows:max-content}
+.room5{background:linear-gradient(120deg,#dde6ee,#f4f6f7);border-radius:18px;overflow:hidden}.room5 svg{width:100%;display:block}.room5 .staff{filter:drop-shadow(0 6px 8px #25364833)}#floors{flex-wrap:wrap}#response:empty:after{content:"Ожидаю первые слова…"}
+
+#access{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#e6edefee;backdrop-filter:blur(16px);padding:20px}#access[hidden]{display:none}.access-card{display:grid;gap:16px;width:min(420px,100%);background:#fff;border:1px solid #d6e0e5;border-radius:22px;padding:28px;box-shadow:0 20px 70px #19303b20}.access-card h2,.access-card p{margin:0}#accessError{color:#953b25}#accessError:empty{display:none}
+
+</style>
+<header inert><div class="brand inline"><div class="logo"><i></i><i></i><i></i></div>СИБТЕХНИКС <span class="tag muted">Личный офис · Cloud 0.9</span></div><div class="inline"><button class="light" id="queueButton" onclick="queueView()" hidden>Очередь</button><button class="light" id="settings" onclick="settings()"></button><button class="light" onclick="cloudLogout()">Выйти</button></div></header>
+<main inert><section class="map"><div class="top row"><h1>Мой офис</h1><div class="inline tools"><button class="light" onclick="journal()" id="journal"></button><button class="light" onclick="help()" id="help"></button></div></div><div id="floors"></div><div id="map" class="stage"></div><div class="team" id="team"></div><div id="activity"></div></section><section id="panel" class="panel"></section></main>
+<div id="access"><form onsubmit="cloudLogin(event)" class="access-card"><div class="brand inline"><div class="logo"><i></i><i></i><i></i></div>СИБТЕХНИКС</div><h2>Вход в личный офис</h2><p>Код владельца из окна Cloud.cmd на твоём компьютере.</p><input id="accessCode" type="password" maxlength="32" autocomplete="off" placeholder="Код владельца" required><button id="loginButton" class="action">Войти в офис →</button><small id="accessError" role="status"></small><small>Поручения и ответы передаются в зашифрованном виде.</small></form></div><dialog id="modal"></dialog><div role="status" id="toast"></div>
 <script>
-const el=id=>document.getElementById(id),names='Марк Вера Лев Анна Роман Ирина Олег Дина Павел Ника Игорь Зоя Мила Денис Софья Артём'.split(' '), states={queued:'В очереди',running:'Работает',paused:'Пауза',done:'Готово',closed:'Завершено',error:'Ошибка'}
-names.forEach((v,i)=>el('who').add(new Option(v,i)))
-let code='',model='',id=0,seq=0,busy=false
+/*
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+let cloudCode='',cloudGeneration=0,cloudVersion=0,cloudReading=false
+const cloudDefaults=()=>({model:'',models:[],notes:{},jobs:[],routines:[],total:0,note:'Подключение…',index:'Недоступно',free:'—',storage:'На компьютере',skbs:false,online:false})
+function cloudSnapshot(v){
+ if(v.cloud_version){cloudVersion=v.cloud_version;return {...cloudDefaults(),...v}}
+ cloudVersion=0
+ return {...cloudDefaults(),model:v.model,models:v.model?[v.model]:[],jobs:(v.jobs||[]).map(j=>({...j,made:j.made||0})),total:(v.jobs||[]).length,online:true,note:'Для памяти, расписания и полного прогресса обнови Cloud.cmd на ПК.'}
+}
+async function cloudLogin(e){
+ e.preventDefault()
+ const input=document.getElementById('accessCode'),msg=document.getElementById('accessError'),btn=document.getElementById('loginButton')
+ let value=input.value.trim().toLowerCase()
+ if(!/^[a-f0-9]{32}$/.test(value)){msg.textContent='Введи полный код из Cloud.cmd (32 символа).';return}
+ cloudCode=value;cloudGeneration++;btn.disabled=true;msg.textContent='Проверяю связь…'
+ try{
+  state=cloudSnapshot(await exchange({op:'list'}));connection=true;input.value='';document.getElementById('access').hidden=true;document.querySelector('main').inert=false;document.querySelector('header').inert=false;signal()
+  if(!cloudVersion)toast('Подключён. Для всех функций обнови облачный мост.')
+ }catch(err){cloudCode='';msg.textContent=err.message}finally{btn.disabled=false}
+}
+function cloudLogout(){cloudCode='';cloudGeneration++;cloudVersion=0;connection=false;state=cloudDefaults();drafts={};older=[];raw=sample;a=parse(raw);period='Дудинка · пример';demo=true;eraseHR();packet=[];worker='';letterData={number:'',day:'',body:'',items:''};closeD();paint();document.getElementById('access').hidden=false;document.querySelector('main').inert=true;document.querySelector('header').inert=true;document.getElementById('accessError').textContent='';document.getElementById('accessCode').focus()}
+async function cloudAPI(d){
+ if(!d)return cloudSnapshot(await exchange({op:'list'}))
+ if(d.op==='read'){let j=await exchange(d);return {...j,answer:j.answer||'',made:j.made||0,model:j.model||state.model}}
+ if(!cloudVersion&&!['new','pause','resume','finish','amend','urgent'].includes(d.op))throw Error('Для этой функции обнови облачный мост на своём ПК.')
+ const v=await exchange(d)
+ if(['archive','routine','check_skbs'].includes(d.op))return v
+ if(v.queued){toast('Поручение передано в облачную очередь. Проверь историю после подключения ПК.');return state}
+ if(v.jobs)return cloudSnapshot(v)
+ try{return cloudSnapshot(await exchange({op:'list'}))}catch{return state}
+}
+async function cloudRequest(path,data){
+ if(!cloudVersion)throw Error('Обнови облачный мост на компьютере.')
+ if(data===undefined)return exchange({op:'request',path})
+ const transfer=crypto.randomUUID(),gen=cloudGeneration
+ const raw=enc.encode(JSON.stringify({op:'request',path,data}))
+ if(raw.length>16000000)throw Error('Для файлов больше примерно 12 МБ используй локальный офис.')
+ let binary='';for(let i=0;i<raw.length;i+=8192)binary+=String.fromCharCode(...raw.subarray(i,i+8192))
+ const payload=btoa(binary),size=36000,count=Math.ceil(payload.length/size)
+ const send=(op,extra={})=>{if(gen!==cloudGeneration)throw Error('Сеанс завершён.');return exchange({op:'transfer_'+op,transfer,...extra})}
+ await send('open',{count})
+ try{
+  for(let i=0;i<count;i+=4)await Promise.all(Array.from({length:Math.min(4,count-i)},(_,k)=>send('put',{part:i+k,chunk:payload.slice((i+k)*size,(i+k+1)*size)})))
+  await send('start')
+  let result
+  for(let n=0;n<150;n++){
+   result=await send('status')
+   if(!result.waiting)break
+   await new Promise(resolve=>setTimeout(resolve,2000))
+  }
+  if(result.waiting)throw Error('Обработка на ПК ещё не закончилась.')
+  if(!Number.isInteger(result.count)||result.count>2000)throw Error('Результат слишком большой для передачи. Открой офис на ПК.')
+  const chunks=[]
+  for(let i=0;i<result.count;i+=4){
+   const parts=await Promise.all(Array.from({length:Math.min(4,result.count-i)},(_,k)=>send('get',{part:i+k})))
+   chunks.push(...parts.map(p=>p.chunk))
+  }
+  const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(chunks.join('')),c=>c.charCodeAt(0))))
+  if(v.error)throw Error(v.error)
+  return v
+ }finally{if(gen===cloudGeneration)send('close').catch(()=>{})}
+}
+
 const enc=new TextEncoder(),hash=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))
-async function api(d){
+async function exchange(d){
+ if(!cloudCode)throw Error("Сначала войди в офис.")
+ const code=cloudCode, generation=cloudGeneration
  const request_id=crypto.randomUUID(), offline=d.op==='new'
  const ticket=Array.from(await hash('access:'+code),x=>x.toString(16).padStart(2,'0')).join('')
  const aes=await crypto.subtle.importKey('raw',await hash('data:'+code),'AES-GCM',false,['encrypt','decrypt'])
@@ -25,36 +193,952 @@ async function api(d){
  if(x==='full')throw Error('Очередь заполнена')
  return x
  }
- await rpc(btoa(String.fromCharCode(...iv,...new Uint8Array(body))))
- for(let n=0;n<6;n++){
- await new Promise(resolve=>setTimeout(resolve,1100))
+ const raw=new Uint8Array(12+body.byteLength);raw.set(iv);raw.set(new Uint8Array(body),12)
+ let binary='';for(let i=0;i<raw.length;i+=8192)binary+=String.fromCharCode(...raw.subarray(i,i+8192))
+ const payload=btoa(binary)
+ if(payload.length>60000)throw Error('Файл или текст слишком большой для облачной очереди. Открой офис на ПК.')
+ await rpc(payload)
+ for(let n=0;n<(d.op==="list"?8:20);n++){
+ await new Promise(resolve=>setTimeout(resolve,1000))
  const result=await rpc(null)
  if(result==='waiting')continue
  const raw=Uint8Array.from(atob(result),x=>x.charCodeAt(0))
  const data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12),additionalData:enc.encode('out:'+request_id)},aes,raw.slice(12))))
- if(data.error)throw Error(data.error)
+ if(generation!==cloudGeneration)throw Error('Сеанс завершён.');if(data.error)throw Error(data.error)
  return data
  }
  if(offline)return {queued:true}
- if(d.op==='list')return {offline:true,jobs:[]}
+ if(d.op==='list')throw Error('Сервер ПК не ответил.')
  throw Error('ПК не ответил. Проверь очередь перед повтором.')
 }
-function btn(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
-function err(e){el('notice').textContent=e instanceof TypeError?'Нет связи. Проверь интернет.':e.message;el('statusLine').textContent='Нет обновлений'}
-async function show(n){
- id=n;let s=++seq
- try{let j=await api(n?{op:'read',id:n}:{op:'list'});if(s!==seq)return
- el('notice').textContent='';el('statusLine').textContent='На связи · '+new Date().toLocaleTimeString()
- el('panel').hidden=false;el('login').hidden=true;el('view').hidden=!n;el('items').hidden=el('compose').hidden=!!n
- if(!n){if(j.offline){el('statusLine').textContent='ПК не ответил';el('items').textContent='История доступна при работающем ПК. Новое поручение подождёт до 24 часов.';return}model=j.model;el('items').replaceChildren(...j.jobs.map(x=>{let b=btn('#'+x.id+' · '+names[x.stage??x.agent]+' · '+states[x.state]+' — '+x.task,()=>show(x.id));b.className='job';return b}));return}
- el('heading').textContent=j.task;el('phase').textContent=[names[j.stage??j.agent],states[j.state],j.phase,Math.round(j.elapsed||0)+' с'].filter(Boolean).join(' · ')
- el('failure').textContent=j.failure||'';el('result').textContent=j.answer||'Ожидаем ответ'
- let ops=({running:['pause','amend','finish'],queued:['urgent','pause','finish'],paused:['resume','amend','finish'],error:['resume','amend'],closed:['resume']})[j.state]||[]
- el('controls').replaceChildren(...ops.map(op=>btn(({pause:'Пауза',resume:'Продолжить',amend:'Уточнить',finish:'Завершить',urgent:'В начало'})[op],async()=>{let extra=op==='amend'?prompt('Уточнение к задаче') : '';if(op==='amend'&&!extra)return;try{await api({op,id:n,extra});show(n)}catch(e){err(e)}})))
- }catch(e){if(s===seq)err(e)}
+
+const icons={"ArrowRight":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg>","X":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg>","FileSpreadsheet":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/></svg>","Settings2":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/></svg>","Calculator":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/></svg>","ListChecks":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/></svg>","ClipboardList":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/></svg>","Users":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/></svg>","Clipboard":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/></svg>","Copy":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>","Download":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/></svg>","ChevronDown":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg>","ArrowLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/></svg>","Check":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>","LoaderCircle":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"/></svg>","Maximize2":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/></svg>","Minimize2":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14 10 7-7\"/><path d=\"M20 10h-6V4\"/><path d=\"m3 21 7-7\"/><path d=\"M4 14h6v6\"/></svg>","Monitor":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/></svg>","Cpu":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20v2\"/><path d=\"M12 2v2\"/><path d=\"M17 20v2\"/><path d=\"M17 2v2\"/><path d=\"M2 12h2\"/><path d=\"M2 17h2\"/><path d=\"M2 7h2\"/><path d=\"M20 12h2\"/><path d=\"M20 17h2\"/><path d=\"M20 7h2\"/><path d=\"M7 20v2\"/><path d=\"M7 2v2\"/><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\"/></svg>","Eraser":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21\"/><path d=\"m5.082 11.09 8.828 8.828\"/></svg>","FileText":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/></svg>","PanelRightOpen":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M15 3v18\"/><path d=\"m10 15-3-3 3-3\"/></svg>","Table2":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18\"/></svg>","Info":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/></svg>","Upload":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/></svg>","CloudOff":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/><path d=\"m2 2 20 20\"/></svg>","ShieldCheck":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg>","Sparkles":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/></svg>","BookOpen":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/></svg>","History":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/></svg>","CheckCheck":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/></svg>","ZoomIn":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"11\" x2=\"11\" y1=\"8\" y2=\"14\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/></svg>","ZoomOut":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/></svg>","RotateCcw":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg>"}
+
+function office(level=0){
+let s='<svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg" aria-label="Офис Сибтехникс"><defs><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#98c9e6"/><stop offset="1" stop-color="#effaff"/></linearGradient><filter id="soft" x="-40%" y="-50%" width="180%" height="200%"><feGaussianBlur stdDeviation="10"/></filter><linearGradient id="timber" x2="0.5" y2="1"><stop stop-color="#fff3db"/><stop offset="1" stop-color="#eec898"/></linearGradient></defs>'
+const add=t=>s+=t, g=(x,y,k=1,q='')=>add('<g transform="translate('+x+' '+y+') scale('+k+' '+Math.abs(k)+')" '+q+'>'), end=()=>add('</g>'),
+p=(points,c,rest='')=>add('<polygon points="'+points+'" fill="'+c+'" '+rest+'/>'),
+r=(x,y,w,h,c,rad=0)=>add('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rad+'" fill="'+c+'"/>'),
+e=(x,y,a,b,c,rest='')=>add('<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'" '+rest+'/>'),
+path=(d,c='none',l='none',w=1)=>add('<path d="'+d+'" fill="'+c+'" stroke="'+l+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'),
+line=(x,y,X,Y,c,w=1)=>path('M'+x+' '+y+'L'+X+' '+Y,'none',c,w),
+box=(x,y,a,b,h,c='#f7f9fa',d='#b9c9d0',f='#8798a8')=>{
+let t=y-h,A=x+a,B=x-b,D=x+a-b,M=t+a/2,N=t+b/2,R=t+(a+b)/2
+p([x,t,A,M,D,R,B,N],c);p([B,N,D,R,D,R+h,B,N+h],d);p([A,M,D,R,D,R+h,A,M+h],f)
+},ink='#263b4d',deep='#192b3c',shadow='#24395428',green='#ccf685'
+p('25,385 450,174 875,385 450,608','#3f52684a','filter="url(#soft)"')
+box(450,165,406,406,25,'#f4ecdf','#89969e','#5c6e7c')
+box(450,144,405,405,7,'#f8f2e7','#f4f4ef','#d1d6d5')
+for(let i=1;i<20;i++){let b=i*20;line(450-b,137+b/2,855-b,339.5+b/2,'#e6dece',1.3);for(let j=40+(i%3)*40;j<400;j+=120)line(450-b+j,137+(b+j)/2,430-b+j,147+(b+j)/2,'#e6dece')}
+for(let k of [-1,1]){
+g(450,137,k)
+p('0,0 404,202 404,69 0,-133',k<0?'#cbcfcf':'#e4e6e1')
+p('404,202 416,196 416,63 404,69','#84919d')
+p('0,-133 404,69 416,63 12,-139','#f8faf8')
+p('0,-2 404,200 404,191 0,-11','#98a3a6')
+add('<g transform="skewY(26.565)">')
+for(let i of (k<0?[33,121,209,297]:[231,310])){
+r(i-4,-120,79,98,ink,1);r(i,-116,70,89,'url(#glass)')
+for(let j=0;j<4;j++){let h=12+((i*j*7)%29);r(i+j*17,-27-h,16,h,'#a4bfd0');for(let z=6;z<h;z+=7)r(i+j*17+2,-27-z,11,2,'#d3e3ed')}
+p([i,-55,i+42,-116,i+58,-116,i,-36],'#ffffff3b')
+r(i,-94,70,3,'#536a7b');r(i-5,-25,81,5,'#fff')
 }
-el('form').onsubmit=e=>{e.preventDefault();code=el('pin').value.trim();el('pin').value='';show(0)}
-el('send').onclick=async()=>{let task=el('task').value.trim();if(!task)return;el('send').disabled=true;try{const sent=await api({op:'new',model,agent:+el('who').value,task,delegate:true,history:true});el('task').value='';if(sent.queued)alert('В очереди до 24 часов. Получение компьютером пока не подтверждено.');await show(0)}catch(e){err(e)}finally{el('send').disabled=false}}
-el('back').onclick=()=>show(0)
-setInterval(()=>{if(!document.hidden&&!el('panel').hidden&&!busy){busy=true;show(id).finally(()=>busy=false)}},15000)
+if(k>0){
+r(15,-109,196,63,'#354658',3);r(18,-112,196,62,deep,3)
+for(let i=0;i<3;i++)r(32+i*9,-85-i*5,6,16+i*5,green,1)
+add('<text x="69" y="-75" font-family="Arial" font-size="16" font-weight="800" letter-spacing=".3" fill="white">СИБТЕХНИКС</text>')
+}
+end();end()
+}
+function plant(x,y,k){
+g(x,y,k);e(0,0,31,13,shadow);path('M-20 -35L-16 -5Q0 6 16 -5L20 -35Z','#d4d7d4');path('M-20 -35L-16 -5Q-10 -1 -4 -1L-4 -28Z','#fafcf6');e(0,-35,20,8,'#fff');e(0,-35,17,6,'#735340')
+for(let i of [-65,48,-30,20,70,-48,5]){
+add('<g transform="translate(0,-34) rotate('+i+') scale(1 '+(1-Math.abs(i)/155)+')">')
+path('M0 0 Q-31 -40 -5 -79 Q19 -38 0 0',i<0?'#3d8658':'#216e53')
+path('M0 0 Q-31 -40 -5 -79 L0 0',i<0?'#8abe55':'#61a55b')
+end()}
+end()
+}
+function shelf(x,y,k){
+g(x,y,k);box(0,0,85,32,67,'#d6b88e','#e4c195','#8c7557')
+add('<g transform="translate(-32,-51) skewY(26.565)">')
+for(let j of [4,34]){r(4,j,77,25,'#49545a')
+for(let i=0;i<7;i++){let h=19+(i*j%5);r(7+i*10,j+25-h,9,h,['#9daebd','#e7e5df','#577188','#d9ac70','#96b8a2'][i%5]);r(9+i*10,j+10,5,4,'#ffffffe3')}}
+end();box(0,-67,85,32,3,'#fbdbaf','#ddba86','#9e815c');if(k<0)plant(12,-49,.47);end()
+}
+shelf(327,201,-1);shelf(562,196,1)
+plant(122,324,.92);plant(786,322,.91)
+function staff(x,y,k,id,hair,shirt,shade,skin){
+if(level){
+ const j=level*4+id
+ hair=['#604331','#392c2b','#74614e','#44342b','#352822','#8a5138','#504339','#282c31','#613e34','#372e28','#8d533d','#4c3627'][j-4]
+ shirt=['#456e90','#507b73','#38506d','#964c62','#50736c','#576890','#627087','#5b7772','#754f67','#384966','#4a777d','#63659b'][j-4]
+ shade=shirt
+}
+g(x,y,k,'class="staff" data-person="'+id+'"')
+e(0,4,125,49,shadow);e(-18,10,99,36,'#28355412')
+e(-42,-15,47,19,'#182a3533')
+for(let i of [-1,1]){line(-45,-30,-44+i*34,-15,ink,6);e(-44+i*34,-12,6,7,deep)}
+r(-51,-57,12,35,ink,2);r(-85,-124,66,79,ink,17);r(-80,-123,64,76,'#52657c',15);r(-79,-67,76,15,'#35465c',6)
+path('M-62 -70L-16 -60L-3 -18M-34 -58L7 -55L21 -16','none',deep,18)
+e(-2,-14,13,7,'#172337');e(23,-15,13,7,'#172337')
+add('<g class="breath" style="animation-delay:-'+id*1.3+'s">')
+if((level===3?id%2===0:id%2===1)) e(-43,-125,39,47,hair)
+path('M-67 -62Q-73 -119 -43 -120Q-12 -121 -10 -74L-21 -61Q-39 -50 -67 -62',shirt)
+path('M-44 -115L-28 -87L-18 -114','#f2f6f7')
+r(-44,-129,20,21,skin,8)
+path('M-21 -104L-7 -80L27 -63','none',shade,15)
+e(27,-63,10,7,skin)
+g(-39,-149)
+if((level===3?id%2===0:id%2===1))e(-18,-29,19,17,hair)
+e(2,0,35,36,hair)
+r(-24,-21,61,55,'#edb084',24);r(-20,-23,58,54,skin,23)
+e(-23,9,8,9,skin)
+if((level===3?id%2===0:id%2===1)){path('M-24 6Q-17 -12 7 -18Q19 -7 38 -6Q32 -46 -4 -35Q-38 -31 -24 6',hair)}
+else path('M-22 8L-11 -10 Q23 -5 35 -23L28 -25L34 -31Q-18 -49 -33 -18L-29 5',hair)
+for(let a of [5,28]){e(a,5,2.7,4.2,deep,'class="blink"');line(a-4,-4,a+3,-5,hair,2.8)}
+if(id===2){for(let a of [4,29]){e(a,6,11,10,'#ffffff25','stroke="#26384a" stroke-width="2.7"')}line(15,5,18,5,deep,2);line(-7,4,-21,0,deep,2)}
+if(id===0&&level!==3)path('M-16 14Q-3 27 9 23L28 21L36 14Q36 38 8 35Q-16 31 -16 14',hair)
+path('M11 17q5 4 10 -1','none','#955443',1.8)
+end();end()
+for(let [a,b] of [[-64,39],[46,93],[110,62],[0,6]]){r(a-4,b-48,9,48,ink,2)}
+box(0,-46,128,81,9,'url(#timber)','#ca9e70','#a57652')
+box(13,-46,54,20,4,'#e0e5e3','#8597a8','#687a88')
+for(let i=0;i<3;i++)line(5-i*5,-47+i*2.5,50-i*5,-24.5+i*2.5,'#718191',1.7)
+path('M-56 -97L-43 -72L-8 -55','none',shade,18);e(-3,-53,12,7,skin)
+box(59,-55,31,25,4,ink);r(65,-68,9,43,ink,2)
+add('<g transform="translate(24,-121) skewY(26.565)">')
+r(0,0,96,60,ink,5);add('<g class="monitor">');r(4,2,94,59,'#43566b',4);r(9,6,84,48,'#35475d',2)
+for(let i=0;i<3;i++)r(42+i*6,28-i*3,4,7+i*3,'#9babb7',1)
+end();end()
+r(-37,-43,18,21,'#fafbf8',4);e(-28,-43,9,4,'#eaf0ee');e(-28,-43,7,2.4,'#735248')
+e(-39,-32,5,6,'none','stroke="#fff" stroke-width="3"')
+end()
+}
+staff(434,310,.91,0,'#49362e','#3d5e75','#2c4863','#ffcc9e')
+staff(245,385,.87,1,'#763e32','#528b7a','#3e7667','#ffcfad')
+staff(655,385,-.87,2,'#302f36','#6979b2','#485d8a','#efb78d')
+plant(330,467,.67);plant(570,467,.64)
+staff(432,461,.74,3,'#493538','#b56b75','#a35464','#ffd9b1')
+if(typeof local!=='undefined'&&local){
+ add('<g id="courier" opacity="0" pointer-events="none">')
+ e(0,0,23,7,shadow)
+ for(let j=0;j<2;j++){
+  add('<g class="step leg'+j+'">')
+  line(0,-24,0,-4,ink,8)
+  e(3,-3,7,3,deep)
+  end()
+ }
+ r(-13,-49,26,29,'#315069',7)
+ r(-13,-72,30,27,'#f1bd96',11)
+ path('M-13 -56Q-22 -80 2 -76Q14 -77 20 -65L-3 -65L-7 -54Z','#49362e')
+ e(12,-59,1.8,2,ink)
+ r(5,-44,23,17,'#e6f4d8',2)
+ line(8,-38,24,-38,'#91b073',1.5)
+ line(-6,-42,-3,-30,'#203d56',8)
+ line(-3,-30,10,-32,'#203d56',7)
+ e(11,-32,4,4,'#f1bd96')
+ end()
+}
+return s+'</svg>'
+}
+
+const sample='Белов А.\t18\t6000\t32000\nОрлова Н.\t20\t5500\t40000\nЛебедев О.\t12\t6500\t80000\nЗайцева Е.\t16\t6000\t96000'
+function numberOf(str,n,label,limit){
+ let clean=str.trim().replace(/[\u00a0\u202f]/g,' ')
+ if(!/^(?:\d+|\d{1,3}(?: \d{3})+)([.,]\d{1,2})?$/.test(clean))throw Error('Строка '+n+' · '+label+' — укажи число от нуля, до двух знаков после запятой.')
+ let a=Math.round(Number(clean.replaceAll(' ','').replace(',','.'))*100)
+ if(a>limit)throw Error('Строка '+n+' · слишком большое значение в поле «'+label+'».')
+ return a
+}
+function parse(text){
+ let rows=[], seen=new Map(),problems=[]
+ if(text.length>500000)throw Error('Вставь до 500 000 знаков.')
+ for(let [i,line] of text.split(/\r?\n/).entries()){
+  if(!line.trim())continue
+  let n=i+1,c=line.split(line.includes('\t')?'\t':';').map(a=>a.trim())
+  if(c.length!==4)throw Error('Строка '+n+' · нужны 4 столбца. Используй табуляцию или точку с запятой.')
+  if(!rows.length&&/^(сотрудник|фио|код)$/i.test(c[0])&&/смен/i.test(c[1]))continue
+  let name=c[0].normalize('NFC').replace(/\s+/g,' ')
+  if(!name||name.length>90||/[\x00-\x1f\ufffe\uffff]/.test(name))throw Error('Строка '+n+' · проверь имя или код сотрудника.')
+  let key=name.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[. ]/g,'')
+  if(!key)throw Error('Строка '+n+' · нужен код или имя.')
+  if(seen.has(key))throw Error('Возможный дубль «'+name+'» в строках '+seen.get(key)+' и '+n+'. Объедини данные одного человека или укажи разные коды для однофамильцев.')
+  seen.set(key,n)
+  let days=numberOf(c[1],n,'смены',36600),rate=numberOf(c[2],n,'ставка',100000000),paid=numberOf(c[3],n,'выплачено',100000000000)
+  if(days&&!rate)throw Error('Строка '+n+' · указаны смены, но ставка равна нулю.')
+  let earned=Math.floor((days*rate+50)/100),due=Math.max(0,earned-paid),over=Math.max(0,paid-earned)
+  let note=over?'Переплата':due?'К выплате':'Закрыто'
+  if(over)problems.push(name+' — переплата '+rub(over))
+  rows.push({name,days,rate,paid,earned,due,over,note})
+ }
+ if(!rows.length||rows.length>3000)throw Error('Нужно от 1 до 3 000 сотрудников.')
+ let total={};for(let k of ['days','earned','paid','due','over'])total[k]=rows.reduce((s,r)=>s+r[k],0)
+ return {rows,problems,total}
+}
+const num=k=>(k/100).toLocaleString('ru-RU',{maximumFractionDigits:2}),rub=k=>num(k)+' ₽'
+function report(a,id,period){
+ let t=a.total
+ let head=period+'\nСотрудников — '+a.rows.length+' · смен — '+num(t.days)+'\nНачислено — '+rub(t.earned)+'\nВыплачено — '+rub(t.paid)+'\nК выплате — '+rub(t.due)+'\nПереплаты отдельно — '+rub(t.over)
+ return id===0?head:id===1?head+'\n\n'+a.rows.map(r=>r.name+' — '+(r.over?'переплата '+rub(r.over):rub(r.due))).join('\n'):period+'\nПроверено строк — '+a.rows.length+'\nПовторяющихся имён или кодов нет.\n'+(a.problems.join('\n')||'Переплат нет.')
+}
+
+// Standalone XLSX writer. Store entries without compression. No workbook formulas from user input.
+function archive(entries,mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'){
+ const enc=new TextEncoder(),buf=[],dir=[]
+ let offset=0
+ function little(...arr){return Uint8Array.from(arr.flatMap(([n,v])=>Array.from({length:n},(_,i)=>(v>>>(8*i))&255)))}
+ for(let [key,str] of Object.entries(entries)){
+ let name=enc.encode(key),b=str instanceof Uint8Array?str:enc.encode(str),crc=-1
+ for(let value of b){crc^=value;for(let i=0;i<8;i++)crc=(crc>>>1)^(crc&1?0xedb88320:0)}
+ let mid=little([2,20],[2,2048],[2,0],[2,0],[2,33],[4,~crc],[4,b.length],[4,b.length],[2,name.length],[2,0])
+ buf.push(little([4,0x04034b50]),mid,name,b)
+ dir.push(little([4,0x02014b50],[2,20]),mid,little([2,0],[2,0],[2,0],[4,0],[4,offset]),name)
+ offset+=30+name.length+b.length
+ }
+ let count=Object.keys(entries).length
+ return new Blob([...buf,...dir,little([4,0x06054b50],[2,0],[2,0],[2,count],[2,count],[4,dir.reduce((s,v)=>s+v.length,0)],[4,offset],[2,0])],{type:mime})
+}
+function xlsx(a,period){
+ const ns='http://schemas.openxmlformats.org/',sheet=ns+'spreadsheetml/2006/main',rel=ns+'officeDocument/2006/relationships',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.'
+ const link=(type,url,i=1)=>'<Relationship Id="rId'+i+'" Type="'+rel+'/'+type+'" Target="'+url+'"/>',rels=x=>'<Relationships xmlns="'+ns+'package/2006/relationships">'+x+'</Relationships>'
+ const t=a.total,rows=[[period],['Сотрудник','Смены','Ставка, ₽','Начислено, ₽','Выплачено, ₽','К выплате, ₽','Переплата, ₽','Статус'],...a.rows.map(r=>[r.name,r.days,r.rate,r.earned,r.paid,r.due,r.over,r.note]),['ИТОГО',t.days,'',t.earned,t.paid,t.due,t.over]]
+ const data=rows.map((row,i)=>'<row r="'+(i+1)+'" ht="22" customHeight="1">'+row.map((v,j)=>'<c r="'+String.fromCharCode(65+j)+(i+1)+'" s="'+(i<2||i===rows.length-1?1:j>=2&&j<=6?2:0)+'" '+(typeof v==='string'?'t="inlineStr"><is><t>'+esc(v)+'</t></is>':'><v>'+v/100+'</v>')+'</c>').join('')+'</row>').join('')
+ const font=c=>'<font><sz val="11"/><color rgb="FF'+c+'"/><name val="Calibri"/></font>'
+ return archive({
+ '[Content_Types].xml':'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+['workbook','worksheets/sheet1','styles'].map((f,i)=>'<Override PartName="/xl/'+f+'.xml" ContentType="'+mime+['sheet.main','worksheet','styles'][i]+'+xml"/>').join('')+'</Types>',
+ '_rels/.rels':rels(link('officeDocument','xl/workbook.xml')),
+ 'xl/workbook.xml':'<workbook xmlns="'+sheet+'" xmlns:r="'+rel+'"><sheets><sheet name="Сверка" sheetId="1" r:id="rId1"/></sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':rels(link('worksheet','worksheets/sheet1.xml')+link('styles','styles.xml',2)),
+ 'xl/styles.xml':'<styleSheet xmlns="'+sheet+'"><fonts count="2">'+font('1E3545')+font('FFFFFF')+'</fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF213848"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFill="1" applyFont="1"/><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+ 'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+sheet+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="38" customWidth="1"/><col min="2" max="8" width="20" customWidth="1"/></cols><sheetData>'+data+'</sheetData><autoFilter ref="A2:H'+(rows.length-1)+'"/><mergeCells count="1"><mergeCell ref="A1:H1"/></mergeCells></worksheet>'
+ })
+}
+
+const docTypes=['Паспорт','Прописка','СНИЛС','ИНН','Полис','Фото','Прочее']
+const docPatterns=[/паспорт|passport/,/прописк|регистрац/,/снилс|snils/,/(^|[^а-яa-z])(инн|inn)([^а-яa-z]|$)/,/полис|омс/,/фото|photo/]
+let packet=[],worker='',building=false
+function suggest(name){
+ const tests=docPatterns.map(re=>re.test(name.toLowerCase()))
+ return tests.filter(Boolean).length===1?tests.indexOf(true):6
+}
+function workerFolder(name){
+ const base=name.trim().normalize('NFC').replace(/[<>:"/\\|?*\x00-\x1f\u202a-\u202e\u2066-\u2069]/g,'_').replace(/^[. ]+|[. ]+$/g,'').slice(0,60).trim().replace(/[. ]+$/g,'')
+ if(!base)throw Error('Укажи фамилию или код сотрудника.')
+ return 'Дело — '+base
+}
+function missingDocs(rows){return docTypes.slice(0,6).filter((t,i)=>!rows.some(x=>x.type===i))}
+function checklist(rows){
+ const missing=missingDocs(rows)
+ return 'Файлов — '+rows.length+'\n'+docTypes.map((v,i)=>v+' — '+rows.filter(x=>x.type===i).length).join('\n')+'\n'+(missing.length?'Не отмечены — '+missing.join(', '):'Все шесть категорий отмечены')+'\nСодержимое и подлинность документов не проверялись.'
+}
+async function pack(name,rows){
+ const base=workerFolder(name),entries=Object.create(null),counts=docTypes.map(()=>0)
+ if(!rows.length)throw Error('Выбери документы.')
+ for(const item of rows){
+  const n=item.type,k=++counts[n],ext=item.file.name.split('.').pop().toLowerCase()
+  if(!/^(pdf|jpe?g|jfif|png|heic|webp|tiff?|docx?|xlsx?)$/.test(ext))throw Error('Проверь формат файлов.')
+  const title=n===6?'Прочее/'+item.file.name.slice(0,-ext.length-1).replace(/[<>:"/\\|?*\x00-\x1f\u202a-\u202e\u2066-\u2069]/g,'_').replace(/^[. ]+/,'').slice(0,55):'Основные/'+String(n+1).padStart(2,'0')+'. '+docTypes[n]
+  const suffix=n===6||k>1?' ('+k+')':''
+  entries[base+'/'+title+suffix+'.'+ext]=new Uint8Array(await item.file.arrayBuffer())
+ }
+ entries[base+'/Опись.txt']='\uFEFF'+base+'\r\n'+checklist(rows).replaceAll('\n','\r\n')
+ return archive(entries,'application/zip')
+}
+function staffPanel(){
+ let count=6-missingDocs(packet).length
+ return '<div class="block"><h2>Личное дело</h2><p>Выбери файлы одного человека. Я предложу категории по названиям. Проверь их перед сборкой.</p></div>'+
+ '<div class="block"><label class="block"><b>Сотрудник</b><input maxlength="55" placeholder="Фамилия И. О. или код" oninput="worker=this.value" value="'+esc(worker)+'"></label>'+
+ '<input hidden type="file" id="docs" multiple accept=".pdf,.jpeg,.jpg,.jfif,.png,.heic,.webp,.tif,.tiff,.doc,.docx,.xls,.xlsx" onchange="addFiles(this)"><button class="secondary" onclick="$(\'docs\').click()">'+I.Upload+' Добавить файлы</button></div>'+
+ hrPanel()+'<div class="block fill"><div class="row"><h3>Быстрый ZIP · '+count+' из 6</h3>'+(packet.length||worker||Object.keys(hrForm).length?'<button class="plain" onclick="clearStaff()">Очистить</button>':'')+'</div><div class="chips">'+docTypes.slice(0,6).map((t,i)=>'<span class="badge '+(packet.some(x=>x.type===i)?'':'demo')+'">'+(packet.some(x=>x.type===i)?'✓ ':'')+t+'</span>').join('')+'</div>'+
+ '<div class="files">'+packet.map((x,i)=>'<div class="file"><small>'+esc(x.file.name)+'</small><select aria-label="Категория файла '+(i+1)+'" onchange="packet['+i+'].type=+this.value;delete packet['+i+'].pages;paint()">'+docTypes.map((t,j)=>'<option value="'+j+'" '+(x.type===j?'selected':'')+'>'+t+'</option>').join('')+'</select><button class="plain" aria-label="Убрать файл '+(i+1)+'" onclick="packet.splice('+i+',1);suggestFields();paint()">'+I.X+'</button></div>').join('')+'</div>'+
+ '<small>До 100 файлов и 60 МБ. Категория «Прочее» уйдёт в отдельную папку. Быстрый ZIP учитывает категории файлов, без разбора страниц и сборки Word.</small></div>'+
+ '<div class="block"><button class="action" onclick="buildCase()" '+(!packet.length||building?'disabled':'')+'>'+(building?'Собираю архив…':'Скачать ZIP с описью')+I.Download+'</button>'+
+ (packet.length?'<button class="secondary" onclick="saveAsk()">'+I.History+' Сохранить опись</button>':'')+'</div><div class="foot inline">'+I.ShieldCheck+' Файлы остаются на устройстве</div>'
+}
+function addFiles(input){
+ if(hrDemo){input.value='';return toast('Сначала очисти учебное дело.')}
+ let rows=[...packet],ignored=0
+ for(const file of input.files){
+  if(!/\.(pdf|jpe?g|jfif|png|heic|webp|tiff?|docx?|xlsx?)$/i.test(file.name)||!file.size||rows.some(x=>x.file.name===file.name&&x.file.size===file.size&&x.file.lastModified===file.lastModified)){ignored++;continue}
+  rows.push({file,type:suggest(file.name)})
+ }
+ if(rows.length>100||rows.reduce((s,x)=>s+x.file.size,0)>60000000){input.value='';return toast('Лимит на дело — 100 файлов и 60 МБ. Новые файлы не добавлены.')}
+ packet=rows;paint()
+ if(ignored)toast('Пропущено — '+ignored+'. Проверь дубли, формат и пустые файлы.')
+}
+function clearStaff(){if(confirm('Убрать файлы, имя и введённые данные из вкладки? Оригиналы останутся на диске.')){eraseHR();packet=[];worker='';paint()}}
+async function buildCase(){
+ if(building)return
+ try{
+  const workerName=worker,owner=workerFolder(workerName),rows=packet.map(x=>({...x})),missing=missingDocs(rows)
+  if(!confirm(owner+'\n'+(missing.length?'Не отмечены — '+missing.join(', '):'Отмечены все категории')+'\nПроверь, что файлы относятся к одному человеку. Скачать архив без пароля?'))return
+  building=true;paint()
+  saveBlob(await pack(workerName,rows),owner+'.zip')
+ }catch(e){toast(e.message)}finally{building=false;paint()}
+}
+
+const storeKey='siboffice:history:2'
+let orderText=''
+function saveBlob(blob,name){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(blob);link.download=name;link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+function historyRows(){
+ const v=JSON.parse(localStorage.getItem(storeKey)||'[]')
+ if(!Array.isArray(v))throw Error()
+ return v
+}
+function saveAsk(){
+ if(id===3&&!worker.trim())return toast('Сначала введи код или имя сотрудника.')
+ dialog('Сохранить в журнале?','<p>'+(id===3?'Сохраню имя или код и опись без исходных файлов.':'Сохраню период, поручение и всю ведомость, включая имена и суммы. В журнале можно снова открыть расчёт.')+'</p><div class="note">Записи хранятся без шифрования в этом профиле браузера. Любой, кто откроет офис в этом профиле, сможет их прочитать. Не сохраняй данные на общем ПК.</div><p>До 20 записей. Очистка данных браузера удалит журнал. На другом устройстве и при другом способе запуска он может отличаться.</p><button class="action" onclick="saveEntry()">Сохранить на устройстве '+I.Check+'</button><button class="secondary" onclick="closeD()">Отмена</button>')
+}
+function saveEntry(){
+ try{
+  const all=historyRows()
+  if(all.length>=20){closeD();return toast('В журнале 20 записей. Удали ненужную запись.')}
+  const entry={key:Date.now(),id,order:orderText||team[id][3],title:id===3?worker.trim():period}
+  if(id===3)entry.list=checklist(packet)
+  else Object.assign(entry,{raw,demo})
+  all.unshift(entry)
+  localStorage.setItem(storeKey,JSON.stringify(all));closeD();toast('Запись сохранена в журнале')
+ }catch{closeD();toast('Не удалось сохранить. Проверь доступ к хранилищу и свободное место.')}
+}
+function journal(filter=-1){
+ try{
+ const all=historyRows(),selected=all.filter(v=>filter===-1||v.id===filter)
+ dialog('Журнал поручений','<select onchange="journal(+this.value)" aria-label="Фильтр по сотруднику"><option value="-1">Все сотрудники · '+all.length+' из 20</option>'+team.slice(0,4).map((t,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+t[0]+' · '+t[1]+'</option>').join('')+'</select><div class="entries block">'+(selected.length?selected.map(v=>'<div class="entry box block"><div class="row"><b>'+team[v.id][0]+'</b><small>'+new Date(v.key).toLocaleString('ru-RU')+'</small></div><h3>'+esc(v.title)+'</h3><p>'+esc(v.order)+'</p><div class="row"><button class="plain" onclick="removeEntry('+Number(v.key)+','+filter+')">Удалить</button><button onclick="restoreTask('+Number(v.key)+')">'+(v.id===3?'Посмотреть опись':'Открыть расчёт')+I.ArrowRight+'</button></div></div>').join(''):'<p class="box">Здесь появятся сохранённые результаты. После расчёта нажми «Сохранить в журнал» или сохрани опись у кадровика.</p>')+'</div><small>Записи видны только в этом профиле браузера при том же способе запуска. Автосохранение выключено.</small>')
+ }catch{dialog('Журнал недоступен','<p>Проверь настройки хранилища браузера или запусти офис через Start.cmd.</p>')}
+}
+function removeEntry(key,filter){
+ if(!confirm('Удалить эту запись из журнала без восстановления?'))return
+ try{localStorage.setItem(storeKey,JSON.stringify(historyRows().filter(v=>v.key!==key)));journal(filter)}
+ catch{dialog('Ошибка','<p>Не удалось удалить запись.</p>')}
+}
+function restoreTask(key){
+ try{
+ let item=historyRows().find(v=>v.key===key)
+ if(item.id===3)return dialog('Опись документов','<h3 class="entry">'+esc(item.title)+'</h3><p class="box" style="white-space:pre-wrap">'+esc(item.list)+'</p><button onclick="journal(3)">Назад в журнал</button>')
+ const restored=parse(item.raw)
+ if(!demo&&(item.raw!==raw||period!==item.title)&&!confirm('Заменить текущую ведомость сохранённой? Несохранённые данные исчезнут.'))return
+ if(local)saveDraft();id=item.id;a=restored;raw=item.raw;demo=item.demo;period=item.title;orderText=item.order;closeD();run()
+ }catch{dialog('Ошибка','<p>Запись изменилась или недоступна. Открой журнал заново.</p>')}
+}
+
+let lastCheck=null,testing=false,device=null
+function metric(label,value){return '<div class="row"><small>'+label+'</small><b>'+esc(value)+'</b></div>'}
+function stats(d){
+ const g=d.gpu,ram=d.ram
+ return '<div class="box block stats">'+metric('Система',d.os+' · Python '+d.python)+
+ metric('Процессор',d.cpu||'Нет данных')+
+ metric('Свободно ОЗУ',ram.total?ram.avail+' из '+ram.total+' ГиБ':'Нет данных')+
+ metric('Видеокарта',g?g.name:'Нет данных NVIDIA')+
+ (g?metric('Занято видеопамяти',g.used+' из '+g.total+' МиБ'):'')+
+ (g&&g.busy!==null?metric('Загрузка GPU',g.busy+'%'):'')+
+ metric('Ollama',d.online?'На связи':'Нет подключения')+'</div>'
+}
+function resultsView(){
+ const r=lastCheck
+ if(!r)return ''
+ let ok=r.rows.filter((v,i)=>v.role===i).length
+ return '<div class="block"><div class="row"><h3>Тест '+esc(r.model)+'</h3><span class="badge '+(ok<4?'demo':'')+'">'+ok+' из 4 верно</span></div><div class="box block">'+
+ r.rows.map((v,i)=>'<div class="block"><small>'+esc(v.task)+'</small><div class="row"><b>'+(i===v.role?'✓ ':'Ожидался другой ответ · ')+(team[v.role]?.[0]||'Не определено')+'</b><small>'+v.elapsed+' с · '+(v.speed===null?'скорость недоступна':v.speed+' ток/с')+'</small></div></div>').join('<hr>')+
+ (r.after?metric('Модель в видеопамяти',r.after.running[r.model]===undefined?'Нет данных':r.after.running[r.model]+' МиБ')+
+ metric('Свободно ОЗУ до / после',r.before.ram.total&&r.after.ram.total?r.before.ram.avail+' / '+r.after.ram.avail+' ГиБ':'Нет данных'):'')+'</div>'+
+ '<small>Скорость генерации на коротких ответах приблизительная. Время первого запроса включает загрузку модели, если её не было в памяти. Замеры до и после не показывают пиковое потребление.</small><button onclick="exportTest()">'+I.Download+' Скачать результаты теста</button></div>'
+}
+function exportTest(){
+ if(!lastCheck)return
+ saveBlob(new Blob([JSON.stringify(lastCheck,null,2)],{type:'application/json'}),'SibOffice-test.json')
+}
+async function request(path,data){return cloudRequest(path,data)}
+function drawConfig(d){
+ if(!$('status'))return
+ models=d.models;device=d
+ if(!models.includes(model))model=''
+ if(!local)paint()
+ $('status').innerHTML=stats(d)+(!d.online?'<p>Запусти Ollama на компьютере и повтори проверку. Без неё доступны кнопки и ключевые слова.</p>':models.length?
+ '<label class="block"><b>Разбор поручений</b><select id="models" onchange="setModel(this.value)" '+(testing?'disabled':'')+'><option value="">По ключевым словам</option>'+models.map(m=>'<option '+(model===m?'selected':'')+'>'+esc(m)+'</option>').join('')+'</select></label><small>Модель получает текст поручения и выбирает роль. Суммы, таблицы и файлы ей не передаются. Выбор действует до обновления страницы.</small>':
+ '<p>Модель не найдена. Для старого режима требуется локальная Qwen3 4B или 8B в Ollama.</p>')+
+ '<div class="row wrap"><button onclick="legacySettings()" '+(testing?'disabled':'')+'>Обновить</button>'+(models.length?'<button id="bench" onclick="probe()" class="lime" '+(testing?'disabled':'')+'>Тест · '+esc(model||models[0])+'</button>':'')+'</div><p id="progress" role="status">'+(testing?'Идёт тестирование…':models.length?'Проверка отправит четыре учебных поручения локальной модели.':'')+'</p><div id="testResult">'+resultsView()+'</div>'
+}
+function setModel(value){model=value;if(!local)paint();$('bench').textContent='Тест · '+(model||models[0])}
+async function legacySettings(){
+ dialog('Компьютер и ИИ','<div id="status" class="block">'+(local?'<p>Проверяю компьютер и Ollama…</p>':'<div class="box block"><h3>Автономный режим</h3><p>Можно собирать документы и работать с ведомостью без установки программ.</p></div><p>Для замеров ОЗУ и видеопамяти открой Start.cmd из архива на ПК. Для работы ИИ запусти Atomic Chat с Qwen.</p><small>Кнопки и ключевые слова работают без ИИ. Сервис ChatGPT не подключён.</small>')+'</div>')
+ if(!local)return
+ const target=$('status')
+ try{const d=await request('/health');if(target.isConnected)drawConfig(d)}
+ catch{if(target.isConnected)target.innerHTML='<p>Сервер недоступен. Запусти Start.cmd и обнови проверку.</p><button onclick="legacySettings()">Обновить</button>'}
+}
+async function probe(){
+ if(testing||!device)return
+ testing=true
+ const m=model||models[0]
+ try{
+  drawConfig(device)
+  const r={model:m,created:new Date().toISOString(),before:await request('/health'),rows:[]}
+  for(let i=0;i<4;i++){
+   if($('progress'))$('progress').textContent='Поручение '+(i+1)+' из 4. Первый запуск может занять время.'
+   r.rows.push(await request('/probe',{model:m,case:i}))
+  }
+  r.after=await request('/health')
+  lastCheck=r;device=r.after;testing=false
+  if($('status'))drawConfig(device)
+  else toast('Тест завершён. Открой настройки для просмотра.')
+ }catch{
+  testing=false;drawConfig(device)
+  const msg='Тест прерван. Убедись, что Ollama запущена и модель загружена. Обнови проверку.'
+  if($('progress'))$('progress').textContent=msg;else toast(msg)
+ }
+}
+
+const hrFields=[
+ ['fio','ФИО подрядчика'],['birth','Дата рождения','date'],['passport','Паспорт РФ · 10 цифр'],['issue','Дата выдачи','date'],['issuer','Кем выдан паспорт'],['code','Код подразделения'],['address','Адрес регистрации'],['inn','ИНН · 12 цифр'],['snils','СНИЛС · 11 цифр'],['phone','Телефон'],
+ ['bank','Банк'],['bik','БИК'],['account','Номер счёта'],['recipient','Получатель'],
+ ['number','Номер договора'],['signed','Дата договора','date'],['begin','Начало работ','date'],['end','Окончание работ','date'],['site','Объект и адрес'],['work','Виды и объём работ','textarea'],['amount','Стоимость работ, ₽'],['day','Сдать акт до числа · 1–31'],['days','Срок оплаты в днях']
+]
+const hrRequired=new Set(['fio','birth','passport','issuer','issue',...hrFields.slice(14).map(v=>v[0])])
+let hrDemo=false,hrForm={},hrInfo={},withContract=false,wantPDF=false,scanBusy=false,hrChanges={},hrNotice=''
+function eraseHR(){hrDemo=false;hrForm={};withContract=false;wantPDF=false;hrChanges={};hrNotice='';packet.forEach(x=>delete x.pages)}
+function useDemo(){
+ if(packet.length||worker||Object.keys(hrForm).length)return toast('Сначала очисти текущее дело.')
+ hrDemo=true;worker='Учебный пример'
+ hrForm={fio:'Примеров Тест Тестович',number:'ТЕСТ-01',signed:'2026-12-01',begin:'2026-12-03',end:'2026-12-31',birth:'1990-02-01',issue:'2018-02-02',issuer:'Учебный отдел, вымышленные данные',passport:'0000000000',site:'Учебный объект, г. Примерск, ул. Тестовая, д. 1',work:'Монтаж и демонтаж опалубки для учебного фундамента, 30 м²',amount:'100000',day:'25',days:'5'}
+ withContract=true
+ paint();openHR()
+}
+function hrPanel(){
+ return local?'<div class="block box"><div class="row"><b>Разбор документов</b><span class="badge">На ПК</span></div><p>Проверь страницы, заполни карточку, собери Word, PDF и проект ГПХ.</p><button class="action" onclick="openHR()" '+(scanBusy?'disabled':'')+'>'+(scanBusy?'Обработка…':packet.length?'Проверить и собрать':'Создать договор')+I.ArrowRight+'</button>'+(!worker&&!packet.length?'<button class="plain" onclick="useDemo()">Пример договора без сканов</button>':'')+'</div>':'<div class="box block"><b>Доступен быстрый ZIP</b><small>Для распознавания, Word, PDF и договора распакуй версию для Windows и запусти Start.cmd.</small></div>'
+}
+function bytes64(file){return new Promise((ok,fail)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result.split(',')[1]);reader.onerror=()=>fail(Error('Не удалось прочитать файл.'));reader.readAsDataURL(file)})}
+async function hrPost(path,body){
+ const v=await cloudRequest('/hr/'+path,body)
+ if(path==='read')return v
+ return new Blob([Uint8Array.from(atob(v.zip),c=>c.charCodeAt(0))],{type:'application/zip'})
+}
+function allPages(){return packet.flatMap((f,i)=>(f.pages||[]).map((page,j)=>({page,i,j,file:f.file})))}
+function suggestFields(){
+ const values={}
+ for(const {page} of allPages()){
+  if(page.type===6||page.kind!==page.type)continue
+  for(const [k,v] of Object.entries(page.fields)){
+   if(!values[k])values[k]=new Set()
+   values[k].add(v)
+  }
+ }
+ hrNotice=''
+ for(const k of Object.keys(hrChanges)){
+  if(!values[k]||values[k].size!==1||!values[k].has(hrChanges[k])){delete hrForm[k];delete hrChanges[k]}
+ }
+ for(const [k,opts] of Object.entries(values)){
+  if(opts.size!==1||(hrForm[k]&&!opts.has(hrForm[k]))){hrNotice='В распознанных данных есть расхождения. Сверь ФИО, номер и даты по оригиналу.';continue}
+  if(!hrForm[k]){hrChanges[k]=[...opts][0];hrForm[k]=hrChanges[k]}
+ }
+}
+function hrOptions(p){return docTypes.map((v,k)=>'<option value="'+k+'" '+(k===p.type?'selected':'')+'>'+v+'</option>').join('')}
+function hrProgress(text){
+ dialog('Обработка на компьютере','<div class="box block"><b id="process">'+esc(text)+'</b><p>Файлы остаются на ПК. Не закрывай вкладку до окончания.</p></div>')
+ $('modal').querySelector('.light').disabled=true
+}
+async function openHR(rot=-1){
+ if(scanBusy)return
+ scanBusy=true
+ hrProgress('Проверяю модули…')
+ try{
+  hrInfo=await request('/hr/info')
+  for(let i=0;i<packet.length;i++){
+   let x=packet[i]
+   if(x.pages&&i!==rot)continue
+   $('process').textContent='Файл '+(i+1)+' из '+packet.length+' · '+x.file.name
+   const turns=Object.fromEntries((x.pages||[]).map((p,j)=>[j,p.turn]))
+   let reply
+   try{reply=await hrPost('read',{name:x.file.name,data:await bytes64(x.file),turns})}
+   catch(e){throw Error(x.file.name+' · '+e.message)}
+   x.pages=reply.pages.map((p,j)=>({...p,type:x.pages?.[j]?.manual?x.pages[j].type:p.kind!==6?p.kind:reply.pages.length===1?x.type:6,manual:x.pages?.[j]?.manual||false}))
+  }
+  if(allPages().length>40)throw Error('Для одного комплекта допустимо не более 40 страниц. Раздели документы.')
+  suggestFields()
+  reviewHR()
+ }catch(e){dialog('Требуется проверка','<p class="note">'+esc(e.message)+'</p><p>Убедись, что архив полностью распакован и запущена версия 0.3. Файл с паролем или повреждённый скан можно убрать из списка и повторить.</p><button onclick="closeD()">К списку файлов</button>')}
+ finally{scanBusy=false}
+}
+function hrInput([k,label,kind]){
+ const wide=['fio','issuer','address','site','work','recipient','bank'].includes(k)
+ let val=esc(hrForm[k]||''),attr=' id="hr_'+k+'" autocomplete="off" oninput="hrForm[\''+k+'\']=this.value;delete hrChanges[\''+k+'\'];invalidateHR()"'
+ return '<label class="block '+(wide?'wide':'')+'">'+label+(withContract&&hrRequired.has(k)?' *':'')+(hrChanges[k]?'<small>Из скана · сверь</small>':'')+
+ (kind==='textarea'?'<textarea rows="3" maxlength="1000" '+attr+'>'+val+'</textarea>':'<input '+attr+' type="'+(kind||'text')+'" maxlength="255" value="'+val+'">')+'</label>'
+}
+function invalidateHR(){if($('seen'))$('seen').checked=false}
+function changeType(i,j,value){
+ const p=packet[i].pages[j]
+ p.type=+value;p.manual=true;suggestFields();reviewHR(true)
+}
+async function rotatePage(i,j){
+ const p=packet[i].pages[j],old=p.turn
+ p.turn=(p.turn+1)%4
+ await openHR(i)
+ if(packet[i]?.pages?.[j]===p)p.turn=old
+}
+function reviewHR(keep=false){
+ const scroll=$('modal').scrollTop,all=allPages(),selected=all.filter(x=>x.page.type!==6)
+ const gaps=docTypes.slice(0,6).filter((t,i)=>!all.some(x=>x.page.type===i))
+ let list=all.map(({page:p,i,j,file})=>'<div class="docrow"><img alt="Страница '+(j+1)+'" src="data:image/jpeg;base64,'+p.preview+'"><div class="block"><b>'+esc(file.name)+' · стр. '+(j+1)+'</b><select aria-label="Раздел страницы" onchange="changeType('+i+','+j+',this.value)">'+hrOptions(p)+'</select><small>'+esc(p.source)+(p.score===null?'':' · оценка OCR '+p.score+'/100')+'</small><button type="button" class="secondary" onclick="rotatePage('+i+','+j+')">Повернуть на 90°</button><details><summary>Посмотреть текст</summary><p class="ocrtext">'+esc(p.text||'Текст не найден')+'</p></details></div></div>').join('')
+ const group=(from,to)=>'<div class="gridform">'+hrFields.slice(from,to).map(hrInput).join('')+'</div>'
+ const form='<div class="block"><h3>Карточка сотрудника</h3><label>Имя папки или код<input value="'+esc(worker)+'" maxlength="55" oninput="worker=this.value;invalidateHR()" placeholder="Код 01"></label>'+group(0,10)+'<details><summary>Банковские реквизиты · при наличии</summary>'+group(10,14)+'</details></div>'
+ const ctrl='<label class="toggle"><input type="checkbox" '+(withContract?'checked':'')+' onchange="withContract=this.checked;reviewHR(true)"><b>Подготовить проект ГПХ и форму акта</b></label>'
+ const contract=withContract?'<div class="block"><div class="box block"><b>ООО «СИБТЕХНИКС» · Красноярск</b><small>Форма акта — приложение № 1. Дату приёмки, фактические объёмы и подписи оставляю пустыми. Перед подписанием сверь условия и реквизиты.</small><details><summary>Сверить заказчика и реквизиты</summary><p class="ocrtext">'+esc(hrInfo.head+'\\n'+hrInfo.company.join('\\n'))+'</p></details></div><small>* Обязательные поля договора</small>'+group(14)+
+ (hrInfo.convert?'<label class="toggle"><input type="checkbox" '+(wantPDF?'checked':'')+' onchange="wantPDF=this.checked;invalidateHR()">Дополнительно сохранить договор в PDF через LibreOffice</label>':'<small>Проект договора будет в Word. Для дополнительного PDF договора нужен LibreOffice. Общий PDF сканов создаётся без него.</small>')+'</div>':''
+ dialog('Личное дело', '<div id="hrReview" class="block">'+(hrDemo?'<p class="note">Учебные данные. После проверки очисти дело перед загрузкой настоящих документов.</p>':'')+(packet.length?'<div class="box block"><b>В общий Word и PDF попадёт страниц — '+selected.length+'</b><small>Не отмечены — '+(gaps.join(', ')||'все шесть категорий есть')+'. Исходники сохранятся целиком. Вложения Word и Excel, билеты и другие файлы с пометкой «Прочее» идут отдельно.</small></div>':'')+
+ (hrNotice?'<div class="note">'+esc(hrNotice)+'</div>':'')+list+'<hr>'+form+'<hr>'+ctrl+contract+
+ '<label class="toggle"><input id="seen" type="checkbox">Я сверил данные, категории и принадлежность документов одному человеку.</label><small>ZIP без пароля. Форма и сканы не сохраняются в журнале. Убрать их из вкладки можно кнопкой «Очистить».</small><div class="error" id="hrErr" role="alert"></div><button type="button" class="action" onclick="exportHR()">Скачать комплект '+I.Download+'</button><button type="button" onclick="closeD();paint()">Вернуться к списку</button></div>')
+ $('modal').scrollTop=keep?scroll:0
+}
+async function exportHR(){
+ if(scanBusy)return
+ const err=$('hrErr')
+ if(!$('seen').checked)return err.textContent='Сверь данные и поставь отметку.'
+ if(!worker.trim()&&!hrForm.fio?.trim())return err.textContent='Укажи код дела или ФИО.'
+ if(!packet.length&&!withContract)return err.textContent='Добавь файлы или включи проект договора.'
+ if(withContract)for(const k of hrRequired)if(!hrForm[k]?.trim()){err.textContent='Заполни обязательные поля.';$('hr_'+k).focus();return}
+ const name=worker.trim()||hrForm.fio
+ scanBusy=true;hrProgress('Собираю документы…')
+ try{
+  let files=[]
+  for(const x of packet)files.push({name:x.file.name,data:await bytes64(x.file),pages:x.pages.map(p=>({type:p.type,turn:p.turn}))})
+  const blob=await hrPost('build',{worker:name,reviewed:true,files,form:hrForm,contract:withContract,convert:wantPDF&&hrInfo.convert})
+  saveBlob(blob,workerFolder(name)+'.zip')
+  scanBusy=false;closeD();paint();toast('Архив собран. Проверь опись и файлы.')
+ }catch(e){reviewHR();$('hrErr').textContent=e.message;$('hrErr').scrollIntoView()}
+ finally{scanBusy=false}
+}
+let letterData={number:'',day:'',body:'',items:''}
+function letterDialog(){
+ dialog('Письмо по Дудинке','<div class="box block"><b>Письмо заказчику</b><small>Реквизиты письма берутся из шаблона на твоём ПК. Сверь исходящие данные. Отправка и подписание не выполняются.</small></div><div class="gridform">'+
+ [['number','Исходящий номер'],['day','Дата письма'],['body','Содержание без шапки и приветствия'],['items','Приложение · можно оставить пустым']].map(([key,title],i)=>{
+ const link=' oninput="letterData[\''+key+'\']=this.value"'
+ return '<label class="block '+(i>=2?'wide':'')+'">'+title+(i<2?'<input type="'+(i?'date':'text')+'" maxlength="80" value="'+esc(letterData[key])+'" '+link+'>':'<textarea style="white-space:pre-wrap;tab-size:5;font:15px/1.5 Arial" rows="4" maxlength="'+(i===2?5000:60000)+'" '+link+' placeholder="'+(i===2?'Просим обеспечить поставку материалов согласно приложению…':'Строп текстильный 5 т;пара;1;Длина 4–5 м')+'">'+esc(letterData[key])+'</textarea>')+'</label>'
+ }).join('')+'</div><small>Для заявки вставь из Excel до 300 строк без шапки. Порядок столбцов — наименование, единица измерения, количество и необязательное примечание. Можно разделить поля точкой с запятой.</small><div class="error" id="letterErr"></div><button id="getLetter" type="button" class="action" onclick="exportLetter()">Скачать Word в ZIP '+I.Download+'</button>')
+}
+async function exportLetter(){
+ const button=$('getLetter'),warning=$('letterErr')
+ button.disabled=true
+ try{
+  const file=await hrPost('letter',letterData)
+  saveBlob(file,'Дудинка — письмо.zip')
+  if(button.isConnected){closeD();toast('Архив с письмом собран')}
+ }catch(e){warning.textContent=e.message}
+ finally{button.disabled=false}
+}
+
+const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),I=icons
+const team=[
+ ['Марк','Исполнительный директор','ClipboardList','Сводка для руководителя','Соберу начисления, выплаты и остатки по бригаде в одно сообщение.','Собрать сводку',44,18],
+ ['Вера','Расчётчик','Calculator','Расчёт по сменам','Умножу смены на ставку и вычту выплаты по каждому сотруднику. Переплаты покажу отдельно.','Рассчитать остатки',23,33],
+ ['Лев','Аудитор','ListChecks','Проверка ведомости','Проверю формат сумм, повторяющиеся имена и коды. Покажу, у кого выплаты выше начислений.','Проверить ведомость',77,33],
+ ['Анна','Кадровик','Users','Личное дело','Соберу комплект одного сотрудника в ZIP, отмечу недостающие категории и добавлю опись.','Собрать дело',45,49]]
+const extra=[
+ ['Роман','Начальник участка','ClipboardList','Распиши план смены для двух бригад по 6 человек. Укажи, какие данные с объекта нужны для точного плана.'],
+ ['Ирина','Инженер ПТО','FileSpreadsheet','Составь перечень исполнительной документации для монолитных работ.'],
+ ['Олег','Сметчик','Calculator','Сделай заготовку сметы на кладку перегородок. Цены оставь пустыми.'],
+ ['Дина','Охрана труда','ShieldCheck','Подготовь вопросы к ответственному за безопасность перед выходом новой бригады.'],
+ ['Павел','Снабжение','ClipboardList','Составь заявку на 30 пар перчаток и 6 касок с доставкой в Дудинку.'],
+ ['Ника','Логистика','PanelRightOpen','Подготовь план встречи 8 работников в аэропорту и трансфера до общежития.'],
+ ['Игорь','Склад','Table2','Составь таблицу учёта выдачи инструмента бригаде.'],
+ ['Зоя','Контроль качества','ListChecks','Подготовь список вопросов для приёмки кирпичных перегородок.'],
+ ['Мила','Юрист','BookOpen','Какие пункты договора подряда проверить до подписания?'],
+ ['Денис','Финансист','Calculator','Какие данные понадобятся для платёжного календаря на месяц?'],
+ ['Софья','Подбор персонала','Users','Подготовь короткую вакансию бетонщика на вахту. Условия для уточнения отметь скобками.'],
+ ['Артём','Делопроизводитель','FileText','Напиши заказчику короткое письмо с просьбой согласовать заявку до пятницы.']
+]
+let id=0,raw=sample,demo=true,period='Дудинка · пример',a=parse(sample),result=false,timer,model='',models=[]
+const local=true
+function toast(msg){$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2900)}
+function dialog(title,body){let m=$('modal');m.classList.toggle('hrwide',body.includes('hrReview'));m.innerHTML='<form onsubmit="return false"><div class="row"><h2>'+title+'</h2><button class="light" type="button" aria-label="Закрыть" onclick="closeD()">'+I.X+'</button></div>'+body+'</form>';if(!m.open)m.showModal()}
+function closeD(){let render=!!$('hrReview');$('modal').close();$('modal').innerHTML='';if(render)paint()}
+function badge(){return '<span class="badge '+(demo?'demo':'')+'">'+(demo?'Пример':'Свои данные')+'</span>'}
+function help(){dialog('Как работает офис',(local?'<p>В четырёх отделах работают 16 специалистов. Выбирай исполнителя или используй автоподбор по тексту. Вкладка «Ассистент» отправляет поручение в Atomic Chat. Во вкладке «Инструменты» доступны ведомости, документы и готовые формы.</p><p>Поручения ИИ, памятки и расписания хранятся на компьютере без шифрования. Для удаления открой «Память» сотрудника. Расписание работает при запущенном сервере офиса. Ведомости и сканы автоматически в ИИ не попадают.</p>':'')+'<p>Выбери сотрудника на плане. Марк, Вера и Лев используют одну ведомость. Анна работает с файлами отдельно. Сначала можно проверить расчёт на примере.</p><div class="box block">'+team.slice(0,4).map(v=>'<strong>'+v[0]+' · '+v[1]+'</strong><p>'+v[4]+'</p>').join('')+'</div><p>Одна строка на человека за период с одной ставкой. Если ставка менялась, раздели периоды. В выплатах учти все суммы за тот же период. Налоги, удержания и прошлые долги в расчёт не входят.</p><p>Без сохранения в журнале данные ведомости исчезнут при обновлении страницы. Скачай Excel, чтобы сохранить результат. Для проверки компьютера открой настройки вверху.</p><button class="action" onclick="closeD()">Понятно '+I.Check+'</button>')}
+function pick(n,scroll=true){if(local){saveDraft();chat=n>=4||chat;floor=Math.floor(n/4)}id=n;orderText='';result=false;paint();if(scroll&&innerWidth<=900)$('panel').scrollIntoView({block:'nearest'})}
+function paint(){
+ if(local){drawFloor();signal();if(chat)return compose()}
+ const t=team[id],q=a.total
+ document.querySelectorAll('[data-id]').forEach(b=>{b.classList.toggle('active',+b.dataset.id===id);b.setAttribute('aria-pressed',+b.dataset.id===id)})
+ if(!local)$('settings').innerHTML='<span class="dot"></span>'+(model?'ИИ · '+model:'Локально')+' '+I.Settings2
+ $('panel').className='panel'+(result?' result':'')
+ let html=(local?tabs():'')+'<div class="row"><div class="inline"><div class="symbol c'+id+'">'+I[t[2]]+'</div><div><h2>'+t[0]+'</h2><small>'+t[1]+'</small></div></div><button class="light" onclick="toolOrder()">'+I.Sparkles+' Поручение</button></div><hr>'
+ if(id===3){$('panel').innerHTML=html+staffPanel();return}
+ let table=(titles,rows)=>'<div class="sheet"><table><thead><tr>'+titles.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td title="'+esc(v)+'">'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+ if(!result){
+ html+='<div class="block"><h2>'+t[3]+'</h2><p>'+t[4]+'</p></div><div class="block fill"><div class="row"><h3>Ведомость</h3>'+badge()+'</div><small style="overflow-wrap:anywhere">'+esc(period)+' · Строк — '+a.rows.length+'</small>'+table(['Сотрудник','Смены','Ставка, ₽','Выдано, ₽'],a.rows.slice(0,5).map(r=>[r.name,num(r.days),num(r.rate),num(r.paid)]))+(a.rows.length>5?'<small>Показаны первые 5 строк</small>':'')+'<button class="secondary" onclick="edit()">'+I.Table2+(demo?'Вставить из Excel':'Изменить ведомость')+'</button></div><button class="action" onclick="run()">'+t[5]+I.ArrowRight+'</button>'
+ }else{
+ html+='<div class="row"><button class="plain" onclick="returnToData()">'+I.ArrowLeft+' К ведомости</button>'+badge()+'</div><div class="block"><h3 style="overflow-wrap:anywhere">'+esc(period)+'</h3><div class="box"><small>'+(id===2?'Переплаты':'К выплате')+'</small><div class="sum">'+rub(id===2?q.over:q.due)+'</div><div class="block">'+[['Сотрудников / смен',a.rows.length+' / '+num(q.days)],['Начислено',rub(q.earned)],['Выплачено',rub(q.paid)],[id===2?'К выплате':'Переплаты',rub(id===2?q.due:q.over)]].map(r=>'<div class="row"><span class="muted">'+r[0]+'</span><b>'+r[1]+'</b></div>').join('')+'</div></div></div>'
+ if(id)html+=table(['Сотрудник','Начислено','К выплате','Переплата'],a.rows.slice().sort((x,y)=>id===2?y.over-x.over:0).map(r=>[r.name,num(r.earned),num(r.due),num(r.over)]))
+ html+='<div class="note '+(q.over?'':'ok')+'">'+(id===2?'Повторяющихся имён или кодов нет. ':'')+(q.over?'Переплат — '+a.problems.length+'. Остатки других сотрудников на эту сумму не уменьшены.':'Переплат нет.')+'</div><div class="block"><button class="action" onclick="download()">Скачать Excel '+I.Download+'</button><button class="secondary" onclick="copyReport()">'+I.Copy+' Скопировать '+['сводку','список','проверку'][id]+'</button><button class="secondary" onclick="saveAsk()">'+I.History+' Сохранить в журнал</button></div>'
+ }
+ if(id===0&&local)html+='<button class="secondary" onclick="letterDialog()">'+I.FileText+' Письмо по Дудинке</button>'
+ $('panel').innerHTML=html+'<div class="foot inline">'+I.ShieldCheck+' Расчёт в браузере · без облака</div>'
+}
+function run(){if(local){chat=false;floor=0}result=true;paint();if(innerWidth<=900)$('panel').scrollIntoView({block:'start'})}
+function edit(){
+ dialog('Ведомость из Excel','<label class="block"><b>Объект и период</b><input id="period" maxlength="90" value="'+(demo?'':esc(period))+'" placeholder="Дудинка · декабрь 2026"></label><div class="block"><b>Скопируй четыре столбца</b><p>Имя или код, смены, ставка за смену и выплачено за период. По одной строке на человека, без итогов и заголовков. Разделитель — табуляция или точка с запятой.</p><textarea id="data" rows="7" spellcheck="false" aria-label="Строки ведомости" placeholder="Код 01;18;6000;32000">'+(demo?'':esc(raw))+'</textarea><small>До 3 000 строк. Суммы в рублях. Допустимы доли смены до сотых. У каждого сотрудника одна ставка за период.</small></div><div id="error" class="error" role="alert"></div><div class="row wrap"><button type="button" class="light" onclick="resetData()">Вернуть пример</button><button class="lime" onclick="accept()">Применить '+I.Check+'</button></div>')
+}
+function resetData(){if(!demo&&!confirm('Заменить текущую ведомость примером?'))return;raw=sample;a=parse(raw);period='Дудинка · пример';demo=true;closeD();returnToData()}
+function accept(){try{let p=$('period').value.trim(),v=$('data').value;if(!p)throw Error('Укажи объект и период.');let next=parse(v);raw=v;a=next;period=p;demo=false;closeD();returnToData()}catch(e){$('error').textContent=e.message}}
+function download(){let b=document.createElement('a');b.href=URL.createObjectURL(xlsx(a,period));b.download=demo?'Пример_сверки.xlsx':'Сверка_выплат.xlsx';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),30000)}
+async function copyReport(){let text=report(a,id,period);try{await navigator.clipboard.writeText(text);toast('Скопировано')}catch{dialog('Текст отчёта','<textarea rows="12" readonly>'+esc(text)+'</textarea>');document.querySelector('dialog textarea').select()}}
+function toolOrder(){
+ dialog('Новое поручение','<p>Финансы · '+esc(period)+'. Кадры · отдельное дело. '+(model?'Выбор роли через локальную модель '+esc(model):'Выбор роли по ключевым словам. ИИ отключён.')+'</p><textarea rows="3" maxlength="420" id="cmd" aria-label="Поручение" placeholder="Например, найди переплаты"></textarea><div class="inline wrap">'+['Сводка для Гены','Посчитай остатки','Проверь дубли','Собери личное дело'].map(v=>'<button class="secondary" onclick="$(\'cmd\').value=this.textContent">'+v+'</button>').join('')+'</div><div id="error" role="alert" class="error"></div><button class="action" id="send" onclick="route()">Выполнить '+I.ArrowRight+'</button>')
+}
+async function route(){
+ const str=$('cmd').value.trim(),btn=$('send');let n=-1
+ if(!str)return $('error').textContent='Напиши поручение или выбери пример.'
+ if(local&&/письм|заявк.{0,6}на матери/i.test(str)){closeD();pick(0,false);letterDialog();return}
+ if(model){
+ btn.disabled=true;btn.textContent='Выбираю исполнителя…'
+ try{n=(await request('/route',{model,text:str})).role}
+ catch{if(btn.isConnected){$('error').textContent='Модель недоступна. Проверь Ollama или выключи ИИ в настройках.';btn.disabled=false;btn.textContent='Повторить'}return}
+ if(!btn.isConnected)return;btn.disabled=false;btn.textContent='Выполнить'
+ }else n=/кадр|личн.{1,5}дел|документ|архив|паспорт/i.test(str)?3:/прове|переплат|дубл|ошиб|аудит|свер/i.test(str)?2:/свод|ген[аыие]|руковод|отч[её]т/i.test(str)?0:/посчит|рассчит|остат|зарплат|выплат|начисл|расч[её]т/i.test(str)?1:-1
+ if(![0,1,2,3].includes(n))return $('error').textContent='Доступны сводка, остатки, проверка ведомости и личные дела. Уточни задачу.'
+ closeD();id=n;orderText=str
+ if(n===3){result=false;paint();if(innerWidth<=900)$('panel').scrollIntoView({block:'start'})}
+ else run()
+}
+$('map').innerHTML=office()+team.map((v,i)=>'<button data-id="'+i+'" class="pin" style="left:'+v[6]+'%;top:'+v[7]+'%" onclick="pick('+i+')"><span class="dot"></span>'+v[0]+'</button>').join('')
+document.querySelectorAll('[data-person]').forEach(g=>g.onclick=()=>pick(+g.dataset.person))
+$('team').innerHTML=team.map((v,i)=>'<button data-id="'+i+'" onclick="pick('+i+')"><span class="symbol c'+i+'">'+I[v[2]]+'</span><span>'+v[0]+'<small>'+v[1]+'</small></span></button>').join('')
+$('help').innerHTML=I.Info+' Справка'
+$('journal').innerHTML=I.History+' Журнал'
+$('modal').oncancel=e=>{if(scanBusy){e.preventDefault();return}$('modal').innerHTML='';if(local)saveDraft();paint()}
+function returnToData(){pick(id,false)}
+
+const levels=['Управление','Стройка','Снабжение','Поддержка']
+const examples=['Сделай короткую сводку для Гены. За смену уложили 42 м³ бетона из 50 м³ по плану. Остаток перенесли на завтра.','Объясни, как проверить аванс 30% с учётом уже выданных денег.','Составь чек-лист для сверки табеля с выплатами.','Составь список документов для личного дела нового сотрудника.',...extra.map(t=>t[3])]
+const daysOfWeek=['Пн','Вт','Ср','Чт','Пт','Сб','Вс']
+const statusNames={paused:'Пауза',closed:'Завершено',running:'В работе',queued:'В очереди',done:'Готово',error:'Ошибка'}
+let floor=0,chat=local,shown=-1,drafts={},connection=false,updating=false,submitting=false
+let state={model:'',models:[],notes:{},jobs:[],routines:[],note:'Подключение…'}
+function saveDraft(){
+ const box=$('taskInput')
+ if(box)drafts[+box.dataset.agent]={text:box.value,history:$('remember').checked}
+}
+function switchTab(mode){
+ saveDraft()
+ chat=mode
+ if(!chat&&id>=4){id=0;floor=0;result=false;orderText=''}
+ paint()
+}
+function tabs(){
+ return '<div class="switch"><button class="'+(chat?'on':'')+'" onclick="switchTab(true)">'+I.Sparkles+' Ассистент</button><button class="'+(!chat?'on':'')+'" onclick="switchTab(false)">'+I.Table2+' Инструменты</button></div>'
+}
+function drawFloor(){
+ const start=floor*4
+ if(shown!==floor){
+  shown=floor
+  $('floors').innerHTML='<button onclick="cabinet5()">Кабинет</button><small id="handoff5"></small>'+levels.map((x,i)=>'<button class="'+(floor===i?'on':'')+'" onclick="pick('+(i*4)+',false)">'+x+'</button>').join('')
+  const group=team.slice(start,start+4)
+  $('map').innerHTML=office(floor)+group.map((v,k)=>'<button data-id="'+(k+start)+'" class="pin" style="left:'+team[k][6]+'%;top:'+team[k][7]+'%" onclick="pick('+(k+start)+')"><span class="dot"></span>'+v[0]+'</button>').join('')
+  document.querySelectorAll('[data-person]').forEach(g=>g.onclick=()=>pick(start+(+g.dataset.person)))
+  $('team').innerHTML=group.map((v,k)=>'<button data-id="'+(k+start)+'" onclick="pick('+(k+start)+')"><span class="symbol c'+k+'">'+I[v[2]]+'</span><span>'+v[0]+'<small>'+v[1]+'</small></span></button>').join('')
+ }
+ document.querySelectorAll('[data-id]').forEach(b=>{b.classList.toggle('active',+b.dataset.id===id);b.setAttribute('aria-pressed',+b.dataset.id===id)})
+}
+function ready(){return connection&&state.models.includes(state.model)}
+function when(s){if(!s)return '—';return new Date(s*1000).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function metrics(j){return [j.elapsed!=null?Math.round(j.elapsed)+' с':'',j.speed?j.speed+' ток/с':'',j.tokens?j.tokens+' ток.':''].filter(Boolean).join(' · ')}
+function progress71(j){
+ if(j.state!=='running')return ''
+ const idle=j.idle==null?'':' · последние данные '+Math.round(j.idle)+' с назад'
+ const chars=j.reason_chars?' · размышления '+j.reason_chars+' зн.':''
+ const output=j.response_chars?' · ответ '+j.response_chars+' зн.':''
+ return '<div class="box entry"><b>'+esc(team[j.stage??j.agent][0]+' · '+(j.phase||'Запуск'))+'</b><br><small>'+esc(metrics(j)+(j.attempt>1?' · попытка '+j.attempt:'')+idle+chars+output)+'</small></div>'
+}
+function badgeJob(j){return '<span class="badge '+(j.state==='error'?'bad':j.state==='done'?'':'demo')+'">'+statusNames[j.state]+'</span>'}
+function put(key,html){
+ const el=$(key)
+ if(el&&el._prev!==html){el.innerHTML=html;el._prev=html}
+}
+let walking=null
+function signal(){
+ const active=state.jobs.filter(j=>['running','queued'].includes(j.state)),running=active.filter(j=>j.state==='running').map(j=>({...j,agent:j.stage??j.agent}))[0],last=state.jobs.find(j=>j.state==='done')
+ put('settings','<span class="dot '+(ready()?'':'off')+'"></span>'+(ready()?'Atomic Chat':'Подключение')+' '+I.Settings2)
+ put('queueButton',I.History+' Очередь'+(active.length?' · '+active.length:''))
+ const hint=connection?state.note:'Нет связи с ПК. Проверь Start.cmd и Cloud.cmd.'
+ put('warning',ready()?'':'<button class="note" onclick="settings()">'+esc(hint||'Проверяю соединение…')+'</button>')
+ put('activity','<button onclick="queueView()"><span class="inline"><span class="dot '+(running?'pulse':ready()?'':'off')+'"></span>'+
+ (running?team[running.agent][0]+' · '+esc(running.phase||'Запуск'):active.length?'Ожидают запуска':ready()?'Модель доступна':'Проверить очередь')+'</span><span>'+(active.length?'В очереди · '+active.filter(j=>j.state==='queued').length:last?metrics(last):'16 сотрудников')+'</span></button>')
+ document.querySelectorAll('[data-id]').forEach(b=>{
+  let j=active.find(j=>j.agent===+b.dataset.id)
+  b.classList.toggle('working',j?.state==='running')
+  b.classList.toggle('waiting',j?.state==='queued')
+  b.title=j?statusNames[j.state]:''
+ })
+ document.querySelectorAll('[data-person]').forEach(g=>g.classList.toggle('busy',running?.agent===floor*4+(+g.dataset.person)))
+ const courier=$('courier')
+ if(courier&&running&&floor===Math.floor(running.agent/4)&&walking!==running.id+'-'+running.agent){
+  walking=running.id+'-'+running.agent
+  courier.classList.remove('deliver')
+  void courier.getBoundingClientRect()
+  courier.classList.add('deliver')
+ }
+ if($('recent')){
+  let jobs=state.jobs.filter(j=>j.agent===id).slice(0,3)
+  put('recent',jobs.length?jobs.map(jobRow).join(''):'<p class="empty">Здесь появятся ответы. Пока модель работает, можно дать следующее поручение.</p>')
+ }
+ if($('jobsList'))drawJobs()
+ if($('detailId')){
+  let job=state.jobs.find(j=>j.id===+$('detailId').dataset.id)
+  if(job&&job.state!==$('detailId').dataset.state)detail(job.id)
+ }
+ if($('configStatus'))configStatus()
+ if($('skbs6'))$('skbs6').textContent=state.skbs?'Supabase · настройки сохранены':'Supabase · настроить'
+ if($('handoff5'))$('handoff5').textContent=running&&state.jobs.find(j=>j.id===running.id)?.agent===0&&running.agent!==0?'Марк → '+team[running.agent][0]:''
+ if($('directorStatus'))$('directorStatus').textContent=running?'Сейчас работает '+team[running.agent][0]:'Ожидаю поручения'
+ if($('archiveInfo'))$('archiveInfo').textContent=state.index+' · свободно '+state.free+' ГиБ'
+ if(typeof Notification!=='undefined'&&Notification.permission==='granted'&&localStorage.getItem('notify5')){
+ for(let j of state.jobs){
+ let prev=seen5[j.id]
+ if(prev&&prev!==j.state&&['paused','closed','done','error'].includes(j.state)){
+ let n=new Notification('SibOffice · № '+j.id+' · '+statusNames[j.state]);n.onclick=()=>{window.focus();detail(j.id)}
+ }
+ seen5[j.id]=j.state
+ }}
+ if($('detailId')?.dataset.state==='running'&&!cloudReading)live5(+$('detailId').dataset.id)
+}
+async function api(data){return cloudAPI(data)}
+let seq=0
+async function sync(data){
+ let token=++seq
+ try{
+  let next=await api(data)
+  if(cloudCode&&(token===seq||data&&data.op!=='refresh')){state=next;connection=true;signal()}
+  return true
+ }catch(e){
+  if(token===seq){
+   if(!data)connection=false
+   signal()
+   if(data)alert(e.message)
+  }
+  return false
+ }
+}
+async function poll(){
+ if(cloudCode&&!updating){updating=true;await sync();updating=false}
+ setTimeout(poll,document.hidden?20000:state.jobs.some(v=>v.state==='running')?2000:6500)
+}
+function compose(){
+ let t=team[id],draft=drafts[id]||{text:'',history:true}
+ $('panel').className='panel assistant'
+ $('panel').innerHTML=tabs()+'<div class="row"><div class="inline"><div class="symbol c'+(id%4)+'">'+I[t[2]]+'</div><div><h2>'+t[0]+'</h2><small>'+t[1]+'</small></div></div><button class="light" onclick="notes()">'+I.BookOpen+' Память</button></div>'+
+ (id===0?'<label class="inline remember"><input type="checkbox" checked id="delegate">Марк распределяет работу между отделами</label>':'')+
+ '<div class="row"><label class="inline remember"><input type="checkbox" id="knowledge">Поиск по индексу</label><button class="plain" onclick="storage5()">Данные и уведомления</button></div><div class="muted">Для сводки из PostgreSQL напиши «Отчёт по Прорабке», компанию и месяцы. Охват — все объекты.</div>'+
+ '<div id="warning"></div><div class="block"><div class="row"><h3>Поручение</h3><button class="plain" onclick="suggestAgent()">Подобрать сотрудника</button></div>'+
+ '<textarea id="taskInput" data-agent="'+id+'" rows="5" spellcheck="false" maxlength="6000" placeholder="'+esc(examples[id])+'" aria-label="Текст поручения">'+esc(draft.text)+'</textarea>'+
+ '<div class="inline wrap"><button class="chip" onclick="exampleTask()">Вставить пример</button>'+(id<3?'<button class="chip" onclick="appendSummary()">+ Итоги ведомости'+(demo?' · пример':'')+'</button>':'')+'</div>'+
+ '<label class="inline remember"><input type="checkbox" id="remember" '+(draft.history?'checked':'')+'>Учитывать последние ответы этого сотрудника</label></div>'+
+ '<div class="row"><button id="submitJob" class="action" onclick="sendJob()">Поручить '+I.ArrowRight+'</button><button class="timer" onclick="schedule()">'+I.History+' Повторять</button></div>'+
+ '<small class="fine">История и ответы хранятся на ПК. Интернет используется для зашифрованной передачи.</small>'+
+ '<div class="block fill"><div class="row"><h3>Последние поручения</h3><button class="plain" onclick="queueView()">Все '+I.ArrowRight+'</button></div><div id="recent" class="block"></div></div>'
+ $('taskInput').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();sendJob()}}
+ signal()
+}
+function exampleTask(){
+ if($('taskInput').value.trim()&&!confirm('Заменить черновик примером?'))return
+ $('taskInput').value=examples[id];$('taskInput').focus()
+}
+function appendSummary(){
+ const box=$('taskInput')
+ let s='\n\n'+(demo?'Учебная ведомость. ':'')+report(a,0,period)
+ if(box.value.includes(s))return
+ if(box.value.length+s.length>6000)return toast('Не хватает места. Сократи поручение.')
+ box.value+=s
+ box.focus();box.scrollTop=box.scrollHeight
+}
+function suggestAgent(){
+ let q=$('taskInput').value.trim()
+ if(!q)return toast('Сначала введи поручение.')
+ const rules=[/сводк|для ген[ыи]|руководител/i,/зарплат|аванс|начисл|расч[её]т выплат|остат.*выплат/i,/переплат|аудит|сверк|дубл/i,/кадр|личн.*дел|оформ.*работник/i,/бригад|план.*смен|прораб/i,/пто|исполнительн|черт[её]ж/i,/смет|расцен/i,/безопасн|охран.*труд|инструктаж/i,/снабж|закуп|заявк.*материал/i,/трансфер|доставк|логист|билет/i,/склад|выдач.*инструмент/i,/качеств|при[её]мк|дефект/i,/договор|юрист|правов/i,/бюджет|финанс|кассов|плат[её]жн/i,/ваканси|подбор|собеседован/i,/письм|записк|протокол/i]
+ let n=[2,12,15,14,7,5,6,10,11,8,9,13,3,1,0,4].find(i=>rules[i].test(q))??0
+ if(n===id)return toast('По тексту подходит текущий сотрудник.')
+ if(drafts[n]?.text&&drafts[n].text!==q&&!confirm('Заменить черновик у сотрудника '+team[n][0]+'?'))return
+ drafts[n]={text:q,history:$('remember').checked};$('taskInput').value='';pick(n,false)
+}
+async function sendJob(repeat=false){
+ if(submitting)return
+ let task=$('taskInput').value.trim()
+ if(!task)return toast('Введи поручение или вставь пример.')
+ if(!ready()&&(repeat||!cloudCode||!state.model)){if(repeat)closeD();return settings()}
+ const agent=id,payload={knowledge:!!$('knowledge')?.checked,delegate:!!$('delegate')?.checked,op:repeat?'schedule':'new',task,agent,model:state.model,history:$('remember').checked}
+ if(repeat){payload.week=+$('week').value;payload.clock=$('clock').value}
+ submitting=true
+ try{
+  if(await sync(payload)){
+   if(repeat)closeD()
+   if(id===agent&&$('taskInput')&&$('taskInput').value.trim()===task)$('taskInput').value=''
+   delete drafts[agent]
+   toast(repeat?'Расписание сохранено':'В очереди · '+team[agent][0])
+   if(repeat)queueView('schedule')
+  }
+ }finally{submitting=false}
+}
+function schedule(){
+ if(!$('taskInput').value.trim())return toast('Сначала напиши поручение.')
+ if(!cloudVersion)return alert('Обнови облачный мост на ПК.');if(!ready())return settings()
+ dialog('Повторять поручение','<p>'+team[id][0]+' · по местному времени компьютера</p><div class="preview">'+esc($('taskInput').value)+'</div><div class="row"><select id="week" aria-label="День"><option value="-1">Каждый день</option>'+daysOfWeek.map((v,i)=>'<option value="'+i+'">Каждую неделю · '+v+'</option>').join('')+'</select><input type="time" aria-label="Время" id="clock" value="09:00"></div><p>Пока запущен Start.cmd, офис будет отправлять этот текст с памяткой, без истории. Итоги, добавленные вручную, останутся прежними. После перерыва офис догонит один пропущенный запуск.</p><button class="action" onclick="sendJob(true)">Сохранить расписание '+I.Check+'</button>')
+}
+function notes(){
+ if(!cloudVersion)return alert('Обнови облачный мост на ПК, чтобы работать с памятью.');
+ dialog('Память · '+team[id][0],'<p>Памятка добавляется к каждому поручению этого сотрудника. У остальных сотрудников свои памятки.</p><textarea id="noteInput" rows="6" maxlength="1800" placeholder="Например, для Гены сводка до пяти строк. Переплаты выноси отдельно.">'+esc(state.notes[id]||'')+'</textarea><p>При включённой истории сотрудник видит фрагменты до трёх последних успешных диалогов с той же моделью. Без галочки текст остаётся в очереди и не попадает в следующие запросы.</p><button class="action" onclick="saveNote()">Сохранить '+I.Check+'</button><button class="plain" onclick="forget()">Удалить памятку, историю ИИ и расписания сотрудника</button>')
+}
+async function saveNote(){if(await sync({op:'note',agent:id,note:$('noteInput').value}))closeD()}
+async function forget(){
+ if(confirm('Удалить все поручения ИИ, памятку и расписания сотрудника '+team[id][0]+' без восстановления?')&&await sync({op:'clear',agent:id}))closeD()
+}
+function jobRow(j){
+ return '<button class="job" onclick="detail('+j.id+')"><span class="row"><b>'+team[j.agent][0]+' · '+when(j.made)+'</b>'+badgeJob(j)+'</span><span class="cut">'+esc(j.task)+'</span>'+(j.state==='running'?'<small>'+esc(j.phase||'Запуск')+' · '+esc(metrics(j))+'</small>':'')+'</button>'
+}
+let older=[]
+async function moreJobs(){
+ const list=[...state.jobs,...older].filter(v=>v.state==='done'||v.state==='error')
+ if(!list.length)return
+ const btn=$('olderJobs')
+ btn.disabled=true
+ try{
+  const page=await api({op:'archive',id:Math.min(...list.map(j=>j.id))})
+  if(btn.isConnected){older.push(...page);drawJobs()}
+ }catch(e){alert(e.message)}
+ finally{btn.disabled=false}
+}
+function queueView(mode='all'){
+ older=[]
+ dialog('Очередь и расписание','<div class="switch"><button id="allJobs" onclick="setView(false)">Поручения</button><button id="repeats" onclick="setView(true)">Расписание</button></div><div id="jobsList" class="block entries"></div><small id="queueHint"></small><button id="olderJobs" hidden onclick="moreJobs()">Показать более ранние</button>')
+ setView(mode==='schedule')
+}
+function setView(recurring){
+ $('repeats').classList.toggle('on',recurring)
+ $('allJobs').classList.toggle('on',!recurring)
+ drawJobs()
+}
+function drawJobs(){
+ const rec=$('repeats').classList.contains('on')
+ const rows=rec?state.routines.map(r=>'<button class="job" onclick="routineDetail('+r.id+')"><span class="row"><b>'+team[r.agent][0]+'</b><small>'+(r.week<0?'Ежедневно':daysOfWeek[r.week])+' · '+r.clock+'</small></span><span class="cut">'+esc(r.task)+'</span><small>Далее · '+when(r.due)+'</small></button>'):[...state.jobs,...older.filter(x=>!state.jobs.some(v=>v.id===x.id))].map(jobRow)
+ $('olderJobs').hidden=rec||rows.length>=state.total
+ put('jobsList',rows.join('')||'<p class="box">'+(rec?'У сотрудника введи поручение и нажми «Повторять».':'Пока нет поручений. Выбери сотрудника и напиши ему задание.')+'</p>')
+ put('queueHint',rec?'Работает, пока запущен сервер SibOffice.':'Сначала активные запросы, затем последние результаты. Показано '+rows.length+' из '+(state.total||0)+'.')
+}
+async function routineDetail(i){
+ try{
+  const r=await api({op:'routine',id:i})
+  dialog(team[r.agent][0]+' · '+r.clock,'<p class="preview">'+esc(r.task)+'</p><small>'+esc(r.model)+' · следующий запуск '+when(r.due)+'</small><button onclick="removeTask('+i+',true)">Отключить и удалить расписание</button><button onclick="queueView(\'schedule\')">Назад</button>')
+ }catch(e){alert(e.message)}
+}
+async function removeTask(i,rec=false){
+ if(confirm(rec?'Отключить и удалить расписание? Уже созданные поручения останутся.':'Удалить поручение и его результат?')&&await sync({op:rec?'unschedule':'delete',id:i}))queueView(rec?'schedule':'all')
+}
+async function detail(i){
+ const previous=$('detailId')
+ try{
+  const j=await api({op:'read',id:i})
+  if(previous&&!previous.isConnected)return
+  dialog(team[j.agent][0]+' · № '+i,'<div id="detailId" data-id="'+i+'" data-state="'+j.state+'" class="row">'+badgeJob(j)+'<small>'+when(j.made)+(j.routine?' · по расписанию':'')+'</small></div><div class="preview">'+esc(j.task)+'</div>'+
+   '<div id="progress71">'+progress71(j)+'</div>'+controls5(j)+(j.answer||j.state==='running'?'<div id="response" class="answer '+(j.state==='error'?'error':'')+'">'+format5(j.answer||'')+'</div>':'<p>Окно можно закрыть. Ответ сохранится в очереди.</p>')+
+   '<small class="entry">'+esc(j.model||'')+'<br><span id="metrics71">'+metrics(j)+'</span></small>'+
+   (j.state==='done'?'<div class="row wrap"><button onclick="copyAnswer()">'+I.Copy+' Копировать</button><button onclick="downloadAnswer('+i+')">'+I.Download+' TXT</button><button class="lime" onclick="follow('+j.agent+')">К сотруднику</button></div><small>Ответ ИИ может содержать ошибки. Проверь цифры и условия перед использованием.</small>':'')+
+   
+   '<div class="row"><button class="plain" onclick="queueView()">'+I.ArrowLeft+' Очередь</button>'+(j.state==='running'?'':'<button class="plain" onclick="removeTask('+i+')">'+(j.state==='queued'?'Отменить':'Удалить')+'</button>')+'</div>')
+ }catch(e){alert(e.message)}
+}
+async function retryJob(i){if(!ready())return settings();if(await sync({op:'retry',id:i,model:state.model}))queueView()}
+function follow(n){closeD();chat=true;pick(n,false);$('remember').checked=true;$('taskInput').focus()}
+async function copyAnswer(){
+ try{await navigator.clipboard.writeText($('response').textContent);$('detailId').lastChild.textContent='Скопировано'}
+ catch{window.getSelection().selectAllChildren($('response'))}
+}
+function downloadAnswer(i){saveBlob(new Blob(['\ufeff'+$('response').textContent],{type:'text/plain;charset=utf-8'}),'SibOffice-'+i+'.txt')}
+async function settings(){
+ if(!local)return legacySettings()
+ dialog('Компьютер и ИИ','<button id="skbs6" onclick="database6()">Supabase · skbs</button><div class="block" id="configStatus"></div><div class="row wrap"><button onclick="settings()">Обновить</button><button class="lime" onclick="testAtomic()">Проверить ответ</button></div><small>Проверка добавит в очередь короткое поручение Марку. Счётчик скорости использует данные Atomic Chat.</small><div id="computer" class="block"></div><details><summary>Совместимость с версией 0.3</summary><p>Ollama можно использовать только для выбора одного из четырёх инструментов. На ответы сотрудников это не влияет.</p><button onclick="legacySettings()">Разбор команд в Ollama</button></details>')
+ const el=$('computer')
+ configStatus()
+ sync({op:'refresh'})
+ try{
+  let d=await request('/computer')
+  if(!el.isConnected)return
+  let g=d.gpu,r=d.ram
+  el.innerHTML='<div class="box block stats">'+metric('Система',d.os+' · Python '+d.python)+metric('Процессор',d.cpu)+metric('Свободно ОЗУ',r.total?r.avail+' из '+r.total+' ГиБ':'Нет данных')+metric('Видеокарта',g?g.name:'Нет данных NVIDIA')+(g?metric('Занято видеопамяти',g.used+' из '+g.total+' МиБ')+metric('Загрузка GPU',g.busy==null?'Нет данных':g.busy+'%'):'')+'</div>'
+ }catch{el.textContent='Не удалось получить данные компьютера.'}
+}
+function configStatus(){
+ const j=state.jobs.find(v=>v.state==='done')
+ put('configStatus','<div class="row"><b>Atomic Chat</b><span class="badge '+(ready()?'':'demo')+'">'+(ready()?'Модель доступна':state.online?'Сервер доступен':'Нет связи')+'</span></div><small>http://127.0.0.1:1337/v1 · только этот ПК</small>'+
+  (state.note?'<p class="note">'+esc(state.note)+'</p>':'')+'<label class="block">Модель<select id="choose" onchange="sync({op:\'select\',model:this.value})">'+
+  (ready()?'':'<option disabled selected>'+esc(state.model||'Выбери модель')+'</option>')+state.models.map(m=>'<option '+(state.model===m?'selected':'')+' value="'+esc(m)+'">'+esc(m)+'</option>').join('')+'</select></label>'+
+  '<small>Новые задания используют выбранную модель. У расписаний и уже поставленных задач модель закреплена.</small>'+
+  (j?'<div class="box block">'+metric('Последний ответ',metrics(j))+metric('Очередь',state.jobs.filter(v=>v.state==='queued').length)+'</div>':''))
+}
+async function testAtomic(){
+ if(!ready()){await sync({op:'refresh'});if(!ready())return alert(state.note||'Выбери активную модель.')}
+ if(await sync({op:'new',agent:0,model:state.model,history:false,task:'Это тест связи. Ответь одной фразой на русском языке: «Офис на связи».'}))queueView()
+}
+const seen5={}
+if(local){
+ team.push(...extra)
+ $('queueButton').hidden=false
+ connection=false
+ paint()
+ poll()
+}else paint()
+function cabinet5(){
+ saveDraft();chat=true;pick(0,false)
+ dialog('Марк · исполнительный директор','<div class="room5">'+office().replace(/<g class="staff" data-person="[123]"/g,'<g visibility="hidden"')+'</div><b id="directorStatus"></b><div class="row"><button onclick="queueView()">Все задачи</button><button class="lime" onclick="closeD();document.getElementById(\'taskInput\').focus()">Дать поручение</button></div>')
+ signal()
+}
+function format5(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/^#{1,6} (.+)$/gm,'<b>$1</b>')}
+function controls5(j){
+ const buttons={running:['pause','amend','finish'],queued:['urgent','pause','amend','finish'],paused:['resume','amend','finish'],closed:['resume'],error:['resume','amend','finish']}[j.state]||[]
+ const names={pause:'Доложить и приостановить',amend:'Уточнить',resume:'Продолжить',finish:'Завершить',urgent:'В начало очереди'}
+ return '<div class="inline wrap">'+buttons.map(k=>'<button class="chip" onclick="manage5('+j.id+',\''+k+'\')">'+names[k]+'</button>').join('')+'</div>'+(j.failure?'<p class="note">'+esc(j.failure)+'</p>':'')+(j.answer&&j.state!=='done'?'<button onclick="downloadAnswer('+j.id+')">Сохранить текущий доклад</button>':'')
+}
+async function manage5(id,op){
+ const extra=op==='amend'?prompt('Что уточнить? Работа приостановится до команды «Продолжить».'):''
+ if(op==='amend'&&!extra)return
+ if(await sync({op,id,extra}))detail(id)
+}
+async function live5(id){
+ const box=$('response')
+ if(!box||cloudReading)return
+ cloudReading=true
+ try{
+ let j=await api({op:'read',id})
+ if(!box.isConnected)return
+ if(j.state!=='running'){await detail(id);return}
+ put('progress71',progress71(j))
+ put('metrics71',metrics(j))
+ let end=box.scrollTop+box.clientHeight>=box.scrollHeight-10
+ box.innerHTML=format5(j.answer||'')
+ if(end)box.scrollTop=box.scrollHeight
+ }catch{}finally{cloudReading=false}
+}
+function storage5(){
+ dialog('Данные и уведомления','<small class="entry">'+esc(state.storage)+'</small><p id="archiveInfo"></p><p>Папки и Telegram настраиваются в private.json по инструкции START-05.txt. Индекс и копии содержат рабочие данные без шифрования.</p><button onclick="sync({op:\'index\'})">Обновить поисковый индекс</button><button onclick="copy5()">Создать копию базы</button><button onclick="notifications5()">Уведомления браузера · '+(localStorage.getItem('notify5')?'выключить':'включить')+'</button><small>Для уведомлений браузера оставь вкладку открытой. На телефон сообщения отправляет сервер через Telegram после настройки.</small>')
+ signal()
+}
+async function copy5(){if(await sync({op:'backup'}))alert('Копия сохранена в Backups рядом с базой.')}
+async function notifications5(){
+ if(localStorage.getItem('notify5'))localStorage.removeItem('notify5')
+ else if(typeof Notification!=='undefined'&&await Notification.requestPermission()==='granted')localStorage.setItem('notify5','1')
+ else return alert('Браузер не разрешил уведомления.')
+ storage5()
+}
+
+function database6(){
+ dialog('Supabase · skbs','<p>Для первого подключения запусти Supabase.cmd из папки офиса. Выбери 1 для ввода ключей, затем 3 для выбора компании и таблиц.</p><button onclick="probe6()">Проверить подключение</button><div class="box entry" id="dbresult" style="white-space:pre-wrap">Проверка PostgreSQL, REST, Storage и Auth без изменения базы</div><button onclick="sync({op:\'index\'})">Обновить локальный индекс</button><small id="archiveInfo"></small><p>Для доступа к фрагментам включи «Поиск по базе». Изменения выполняются через Supabase.cmd с просмотром SQL. Не вставляй ключи в поручения.</p>')
+ signal()
+}
+async function probe6(){
+ const el=$('dbresult')
+ el.textContent='Проверяю…'
+ try{const r=await api({op:'check_skbs'});el.textContent=r.status+' · '+(r.tables.join(', ')||'Таблицы не выбраны')}catch(e){el.textContent=e.message}
+}
+
 </script></html>
