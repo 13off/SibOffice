@@ -1,0 +1,37 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>SibOffice · Поручения</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:680px;background:#eef2f3;color:#19303b;font:16px/1.5 system-ui;padding:20px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{font-weight:800;font-size:21px;margin:12px 0 24px}section,article{background:white;border-radius:20px;padding:18px;margin:12px 0}button,input,textarea,select{font:inherit;border:1px solid #d6dee1;border-radius:12px;padding:12px;background:white;color:inherit}input,textarea,select{width:100%;margin:6px 0 14px}button{cursor:pointer;font-weight:600}button.primary{background:#c2f087;border:none}small{color:#48616b}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}h2{font-size:19px;margin:6px 0 12px}.job{display:block;text-align:left;width:100%;margin:8px 0;overflow-wrap:anywhere}#notice{color:#953519}</style>
+<header>SibOffice <small id="statusLine">Вход с телефона</small></header>
+<p id="notice" role="alert"></p>
+<section id="login"><h2>Подключение к компьютеру</h2><form id="form"><label>Адрес из Phone.cmd<input id="host" type="url" required placeholder="https://….ts.net:8443"></label><label>Код доступа<input id="pin" type="password" required autocomplete="off"></label><button class="primary">Подключиться</button></form></section>
+<main hidden id="panel"><nav><button id="back">Поручения</button><button onclick="location.reload()">Выйти</button></nav>
+<section id="compose"><select id="who" aria-label="Сотрудник"></select><textarea id="task" rows="4" placeholder="Что поручить?" maxlength="6000"></textarea><nav><small>Марк сам подключит отделы</small><button class="primary" id="send">Поручить</button></nav></section>
+<div id="items"></div><article hidden id="view"><h2 id="heading"></h2><small id="phase"></small><nav id="controls"></nav><p id="failure"></p><pre id="result"></pre></article></main>
+<script>
+const el=id=>document.getElementById(id),names='Марк Вера Лев Анна Роман Ирина Олег Дина Павел Ника Игорь Зоя Мила Денис Софья Артём'.split(' '), states={queued:'В очереди',running:'Работает',paused:'Пауза',done:'Готово',closed:'Завершено',error:'Ошибка'}
+names.forEach((v,i)=>el('who').add(new Option(v,i)))
+let base='',key='',model='',id=0,seq=0
+if(location.hostname.endsWith('.ts.net'))el('host').value=location.origin
+async function api(d){
+ const r=await fetch(base+'/phone',{method:'POST',redirect:'error',cache:'no-store',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(d),signal:AbortSignal.timeout(16000)})
+ if(!r.ok)throw Error(r.status===403?'Проверь код доступа':r.status===502?'Запусти Start.cmd':(await r.json()).error||'Ошибка подключения')
+ return r.json()
+}
+function btn(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
+function err(e){el('notice').textContent=e instanceof TypeError?'Нет связи. Проверь Tailscale и Phone.cmd.':e.message;el('statusLine').textContent='Нет обновлений'}
+async function show(n){
+ id=n;let s=++seq
+ try{let j=await api(n?{op:'read',id:n}:{op:'list'});if(s!==seq)return
+ el('notice').textContent='';el('statusLine').textContent='На связи · '+new Date().toLocaleTimeString()
+ el('panel').hidden=false;el('login').hidden=true;el('view').hidden=!n;el('items').hidden=el('compose').hidden=!!n
+ if(!n){model=j.model;el('items').replaceChildren(...j.jobs.map(x=>{let b=btn('#'+x.id+' · '+names[x.stage??x.agent]+' · '+states[x.state]+' — '+x.task,()=>show(x.id));b.className='job';return b}));return}
+ el('heading').textContent=j.task;el('phase').textContent=[names[j.stage??j.agent],states[j.state],j.phase,Math.round(j.elapsed||0)+' с'].filter(Boolean).join(' · ')
+ el('failure').textContent=j.failure||'';el('result').textContent=j.answer||'Ожидаем ответ'
+ let ops=({running:['pause','amend','finish'],queued:['urgent','pause','finish'],paused:['resume','amend','finish'],error:['resume','amend'],closed:['resume']})[j.state]||[]
+ el('controls').replaceChildren(...ops.map(op=>btn(({pause:'Пауза',resume:'Продолжить',amend:'Уточнить',finish:'Завершить',urgent:'В начало'})[op],async()=>{let extra=op==='amend'?prompt('Уточнение к задаче') : '';if(op==='amend'&&!extra)return;try{await api({op,id:n,extra});show(n)}catch(e){err(e)}})))
+ }catch(e){if(s===seq)err(e)}
+}
+el('form').onsubmit=e=>{e.preventDefault();base=el('host').value.trim().replace(/\/$/,'');if(!/^https:\/\/[a-z0-9.-]+\.ts\.net:8443$/i.test(base))return err(Error('Вставь адрес из Phone.cmd целиком'));key=el('pin').value.trim();el('pin').value='';show(0)}
+el('send').onclick=async()=>{let task=el('task').value.trim();if(!task)return;el('send').disabled=true;try{await api({op:'new',model,agent:+el('who').value,task,delegate:true,history:true});el('task').value='';await show(0)}catch(e){err(e)}finally{el('send').disabled=false}}
+el('back').onclick=()=>show(0)
+setInterval(()=>{if(!document.hidden&&!el('panel').hidden)show(id)},5000)
+</script></html>
