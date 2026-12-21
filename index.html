@@ -1,4 +1,5 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://dxbrhsefgxcaxzmrbfrb.supabase.co; img-src data:; base-uri 'none'; form-action 'none'"><title>Сибтехникс · Личный офис</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://dxbrhsefgxcaxzmrbfrb.supabase.co; img-src data:; base-uri 'none'; form-action 'none'"><title>Сибтехникс · Личный офис</title>
+<link rel="stylesheet" href="scandi-office.css?v=10">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#1c2b36;background:#f3f5f6;font:15px Arial,sans-serif;--ink:#1c2b36;--lime:#c0ef82;--line:#dee4e6;--muted:#60717d}button,input,textarea,select{font:inherit;color:inherit}button{background:white;border:1px solid var(--line);border-radius:11px;padding:11px 14px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}button:disabled{opacity:.5;cursor:default}button:hover:enabled{filter:brightness(.955);border-color:#94a6ad}svg{flex-shrink:0;vertical-align:middle}header,.row,.inline{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{height:74px;padding:0 3vw;background:white;border-bottom:1px solid var(--line)}.brand{font-size:18px;font-weight:900;letter-spacing:-.6px}.logo{background:var(--ink);border-radius:11px;width:40px;height:40px;display:flex;justify-content:center;align-items:end;gap:3px;padding-bottom:10px}.logo i{background:var(--lime);width:5px;height:11px;transform:skewY(-20deg)}i:nth-child(2){height:16px}i:nth-child(3){height:21px}.muted,small{color:var(--muted);font-size:13px;font-weight:400;line-height:1.55}.tag{border-left:1px solid #d6dcde;padding-left:14px;letter-spacing:.4px}.avatar{background:#e8ede7;border-radius:50%;width:39px;height:39px;display:grid;place-items:center;font-weight:bold}.light{background:transparent;border-color:transparent;padding:7px;font-size:14px}.dot{background:#4b9d65;display:inline-block;width:8px;height:8px;border-radius:50%}main{max-width:1700px;margin:0 auto;padding:24px 3vw;display:grid;grid-template-columns: minmax(0,1.9fr) minmax(375px,1fr);gap:20px}section{border:1px solid var(--line);border-radius:23px;background:#fff;overflow:hidden}.map{background:radial-gradient(#bac7cb85 .85px,transparent 1px) 0 0/19px 19px,#e6ecef;display:flex;flex-direction:column;justify-content:space-between}.top{padding:24px 26px 0}.over{font-size:11px;color:#5a6c76;letter-spacing:1.5px;font-weight:700;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1.3px}h2{font-size:23px;letter-spacing:-.7px}h3{font-size:17px;letter-spacing:-.3px}.stage{position:relative;width:100%;margin:auto;max-width:1060px}.stage>svg{width:100%;display:block;overflow:visible}.pin{position:absolute;transform:translate(-50%,-100%);box-shadow:0 4px 12px #2037401c;border:0;border-radius:20px;font-size:14px;padding:8px 14px}.pin:after{content:'';position:absolute;bottom:-4px;left:46%;background:inherit;width:10px;height:10px;transform:rotate(45deg)}.pin.active{color:var(--lime);background:var(--ink)}.active .dot{background:var(--lime)}.staff{cursor:pointer}.staff:hover{filter:brightness(1.09)}.breath{animation:move 3.9s infinite ease-in-out}.blink{animation:blink 5s infinite;transform-origin:center;transform-box:fill-box}@keyframes move{50%{transform:translateY(-3px)}}@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .team{display:grid;grid-template-columns:repeat(3,1fr);background:#ffffffef;padding:8px;border-radius:17px;margin:0 18px 18px;gap:4px}.team button{background:transparent;text-align:left;justify-content:flex-start;border:1px solid transparent;padding:12px}.team button.active{background:#eaf1f3;border-color:#dbe4e6}.team small{display:block;font-size:12px;margin-top:3px}.symbol{display:grid;place-items:center;background:#dae6ef;border-radius:12px;width:40px;height:40px;flex-shrink:0}.c1{background:#d6ecdf}.c2{background:#e5e3fa}
@@ -64,9 +65,43 @@
 
 #access{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#e6edefee;backdrop-filter:blur(16px);padding:20px}#access[hidden]{display:none}.access-card{display:grid;gap:16px;width:min(420px,100%);background:#fff;border:1px solid #d6e0e5;border-radius:22px;padding:28px;box-shadow:0 20px 70px #19303b20}.access-card h2,.access-card p{margin:0}#accessError{color:#953b25}#accessError:empty{display:none}
 
+
+/* Scandinavian office: pale stone, oak, glass, restrained green. */
+body{--ink:#34433c;--lime:#d9e8bc;--line:#e4e3de;--muted:#667169;background:#f3f2ef;color:#303a34}
+header{background:#fcfbf8}.logo{background:#35463b}
+main{max-width:1700px;gap:18px}.map{background:#eeece7;border-color:#e2e0d9}.panel{background:#fffefa}
+.top h1{font-size:27px;font-weight:650;letter-spacing:-.9px}
+#floors,.switch{background:#e5e6df}#floors button,.switch button{color:#626d65}#floors button.on,.switch button.on{background:#425447;color:#fff}
+.tools button{background:#faf9f5;border-color:#dddcd4;color:#49584d}
+.pin{box-shadow:0 2px 8px #2c382a35;background:#fffefa;color:#34443a;border:1px solid #dfe1d7}
+.pin.active{background:#405344;color:#fff}.pin.active .dot{background:#d9e8bc}
+.team{background:#fbfaf7;border:1px solid #e0dfd6}.team button.active{background:#e7ecdf;border-color:#d4dfca}
+#activity button{background:#405344;color:#fff}
+.map:has(#floors button) .stage.scandi-mode{max-width:calc(100% - 24px);width:100%;margin:auto 12px;isolation:isolate;border-radius:16px;overflow:hidden}
+.scandi-frame{position:relative;width:100%;aspect-ratio:3/2;background:#efede8 var(--scandi-room) center/100% 100% no-repeat;border-radius:16px;overflow:hidden}
+.scandi-frame:before{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #fff7}
+.scandi-frame .photo-worker{position:absolute;width:15%;height:22%;transform:translate(-50%,-73%);border-radius:50%;border:0;background:transparent;box-shadow:none;padding:0;transition:opacity .2s,box-shadow .3s;z-index:1}
+.scandi-frame .photo-worker:hover{background:#f8ffed25;box-shadow:0 0 0 1px #fff9}
+.scandi-frame .photo-worker.busy{background:radial-gradient(ellipse,#d5fca642 0%,transparent 72%);box-shadow:inset 0 0 0 2px #c5e1a58f;animation:photoWork 2.4s ease-in-out infinite}
+@keyframes photoWork{0%,100%{opacity:.68}50%{opacity:1;box-shadow:inset 0 0 0 2px #dceeb2,0 0 12px #a1bb7570}}
+.scandi-mode .pin{z-index:4;font-size:12px;padding:7px 10px;white-space:nowrap;box-shadow:0 3px 12px #2d352b28}
+.scandi-mode .pin.working{background:#496648;color:white}.scandi-mode .pin.working .dot{background:#c5f298}
+.scandi-mode .pin.waiting{background:#f4ead4}.scandi-mode .pin.waiting .dot{background:#c69b42}
+.photo-courier{position:absolute;left:79%;top:34%;z-index:6;pointer-events:none;display:flex;align-items:center;gap:4px;padding:5px 9px;border-radius:20px;color:#fff;background:#4b6548;font-size:11px;font-weight:700;white-space:nowrap;opacity:0;transform:translate(-50%,-50%);box-shadow:0 3px 13px #34483240}
+.photo-courier.deliver{animation:scandiDelivery 3.2s ease-in-out both!important}
+@keyframes scandiDelivery{0%{left:var(--sx);top:var(--sy);opacity:0}12%{opacity:1}46%{left:52%;top:56%;opacity:1}82%{left:var(--dx);top:var(--dy);opacity:1}100%{left:var(--dx);top:var(--dy);opacity:0}}
+.photo-courier svg{width:14px;height:14px}
+.room5.scandi-cabinet{aspect-ratio:1.75;background:#eeece7 var(--scandi-room) 96% 6%/215% auto no-repeat;position:relative}
+.room5.scandi-cabinet:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #dedfd3;border-radius:18px;pointer-events:none}
+#access{background:#eeece5ed}.access-card{border-color:#e0e0d8;box-shadow:0 20px 70px #263b2520}
+@media(min-width:1051px){main{grid-template-columns:minmax(0,1.9fr) minmax(375px,1fr)}}
+@media(max-width:900px){.map:has(#floors button) .stage.scandi-mode{margin:8px 8px;max-width:calc(100% - 16px)}}
+@media(max-width:520px){.scandi-mode .pin{font-size:10px;padding:4px 7px;gap:4px}.tools #sceneSwitch{font-size:10px;padding:5px}.tools #sceneSwitch svg{display:none}.top{gap:4px}.top .tools{gap:2px}.top h1{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.photo-courier,.photo-worker{animation:none!important}}
+
 </style>
-<header inert><div class="brand inline"><div class="logo"><i></i><i></i><i></i></div>СИБТЕХНИКС <span class="tag muted">Личный офис · Cloud 0.9</span></div><div class="inline"><button class="light" id="queueButton" onclick="queueView()" hidden>Очередь</button><button class="light" id="settings" onclick="settings()"></button><button class="light" onclick="cloudLogout()">Выйти</button></div></header>
-<main inert><section class="map"><div class="top row"><h1>Мой офис</h1><div class="inline tools"><button class="light" onclick="journal()" id="journal"></button><button class="light" onclick="help()" id="help"></button></div></div><div id="floors"></div><div id="map" class="stage"></div><div class="team" id="team"></div><div id="activity"></div></section><section id="panel" class="panel"></section></main>
+<header inert><div class="brand inline"><div class="logo"><i></i><i></i><i></i></div>СИБТЕХНИКС <span class="tag muted">Личный офис · Cloud 0.10</span></div><div class="inline"><button class="light" id="queueButton" onclick="queueView()" hidden>Очередь</button><button class="light" id="settings" onclick="settings()"></button><button class="light" onclick="cloudLogout()">Выйти</button></div></header>
+<main inert><section class="map"><div class="top row"><h1>Мой офис</h1><div class="inline tools"><button id="sceneSwitch" class="light" onclick="switchScene()">Схема</button><button class="light" onclick="journal()" id="journal"></button><button class="light" onclick="help()" id="help"></button></div></div><div id="floors"></div><div id="map" class="stage"></div><div class="team" id="team"></div><div id="activity"></div></section><section id="panel" class="panel"></section></main>
 <div id="access"><form onsubmit="cloudLogin(event)" class="access-card"><div class="brand inline"><div class="logo"><i></i><i></i><i></i></div>СИБТЕХНИКС</div><h2>Вход в личный офис</h2><p>Код владельца из окна Cloud.cmd на твоём компьютере.</p><input id="accessCode" type="password" maxlength="32" autocomplete="off" placeholder="Код владельца" required><button id="loginButton" class="action">Войти в офис →</button><small id="accessError" role="status"></small><small>Поручения и ответы передаются в зашифрованном виде.</small></form></div><dialog id="modal"></dialog><div role="status" id="toast"></div>
 <script>
 /*
@@ -831,13 +866,26 @@ function switchTab(mode){
 function tabs(){
  return '<div class="switch"><button class="'+(chat?'on':'')+'" onclick="switchTab(true)">'+I.Sparkles+' Ассистент</button><button class="'+(!chat?'on':'')+'" onclick="switchTab(false)">'+I.Table2+' Инструменты</button></div>'
 }
+const photoPins=[[83,25],[28,49],[35,32],[56,49]]
+const photoTargets=[[83,30],[28,54],[35,37],[56,54]]
+let sceneMode='photo'
+function switchScene(){
+ sceneMode=sceneMode==='photo'?'live':'photo'
+ shown=-1;walking=null;drawFloor();signal()
+}
+function scandiScene(){
+ return '<div class="scandi-frame" role="group" aria-label="Светлый офис">'+photoTargets.map((v,k)=>'<button class="photo-worker" data-person="'+k+'" style="left:'+v[0]+'%;top:'+v[1]+'%" aria-label="'+esc(team[floor*4+k][0])+'"></button>').join('')+'<div id="courier" class="photo-courier">'+I.ClipboardList+' Марк</div></div>'
+}
 function drawFloor(){
  const start=floor*4
  if(shown!==floor){
   shown=floor
   $('floors').innerHTML='<button onclick="cabinet5()">Кабинет</button><small id="handoff5"></small>'+levels.map((x,i)=>'<button class="'+(floor===i?'on':'')+'" onclick="pick('+(i*4)+',false)">'+x+'</button>').join('')
   const group=team.slice(start,start+4)
-  $('map').innerHTML=office(floor)+group.map((v,k)=>'<button data-id="'+(k+start)+'" class="pin" style="left:'+team[k][6]+'%;top:'+team[k][7]+'%" onclick="pick('+(k+start)+')"><span class="dot"></span>'+v[0]+'</button>').join('')
+  const photo=sceneMode==='photo'
+  $('map').classList.toggle('scandi-mode',photo)
+  if($('sceneSwitch'))$('sceneSwitch').textContent=photo?'Схема':'Интерьер'
+  $('map').innerHTML=(photo?scandiScene():office(floor))+group.map((v,k)=>'<button data-id="'+(k+start)+'" class="pin" style="left:'+(photo?photoPins[k][0]:team[k][6])+'%;top:'+(photo?photoPins[k][1]:team[k][7])+'%" onclick="pick('+(k+start)+')"><span class="dot"></span>'+v[0]+'</button>').join('')
   document.querySelectorAll('[data-person]').forEach(g=>g.onclick=()=>pick(start+(+g.dataset.person)))
   $('team').innerHTML=group.map((v,k)=>'<button data-id="'+(k+start)+'" onclick="pick('+(k+start)+')"><span class="symbol c'+k+'">'+I[v[2]]+'</span><span>'+v[0]+'<small>'+v[1]+'</small></span></button>').join('')
  }
@@ -868,7 +916,7 @@ function signal(){
  put('activity','<button onclick="queueView()"><span class="inline"><span class="dot '+(running?'pulse':ready()?'':'off')+'"></span>'+
  (running?team[running.agent][0]+' · '+esc(running.phase||'Запуск'):active.length?'Ожидают запуска':ready()?'Модель доступна':'Проверить очередь')+'</span><span>'+(active.length?'В очереди · '+active.filter(j=>j.state==='queued').length:last?metrics(last):'16 сотрудников')+'</span></button>')
  document.querySelectorAll('[data-id]').forEach(b=>{
-  let j=active.find(j=>j.agent===+b.dataset.id)
+  let j=active.find(j=>(j.state==='running'?(j.stage??j.agent):j.agent)===+b.dataset.id)
   b.classList.toggle('working',j?.state==='running')
   b.classList.toggle('waiting',j?.state==='queued')
   b.title=j?statusNames[j.state]:''
@@ -878,8 +926,22 @@ function signal(){
  if(courier&&running&&floor===Math.floor(running.agent/4)&&walking!==running.id+'-'+running.agent){
   walking=running.id+'-'+running.agent
   courier.classList.remove('deliver')
-  void courier.getBoundingClientRect()
-  courier.classList.add('deliver')
+  const target=photoTargets[running.agent%4]
+  if(sceneMode==='photo'){
+   const job=state.jobs.find(j=>j.id===running.id)
+   const delegated=job?.agent===0&&running.agent!==0
+   if(delegated){
+    courier.style.setProperty('--sx',floor===0?'79%':'51%')
+    courier.style.setProperty('--sy',floor===0?'34%':'77%')
+    courier.style.setProperty('--dx',target[0]+'%')
+    courier.style.setProperty('--dy',target[1]+'%')
+    void courier.getBoundingClientRect()
+    courier.classList.add('deliver')
+   }
+  }else{
+   void courier.getBoundingClientRect()
+   courier.classList.add('deliver')
+  }
  }
  if($('recent')){
   let jobs=state.jobs.filter(j=>j.agent===id).slice(0,3)
@@ -1090,7 +1152,7 @@ if(local){
 }else paint()
 function cabinet5(){
  saveDraft();chat=true;pick(0,false)
- dialog('Марк · исполнительный директор','<div class="room5">'+office().replace(/<g class="staff" data-person="[123]"/g,'<g visibility="hidden"')+'</div><b id="directorStatus"></b><div class="row"><button onclick="queueView()">Все задачи</button><button class="lime" onclick="closeD();document.getElementById(\'taskInput\').focus()">Дать поручение</button></div>')
+ dialog('Марк · исполнительный директор',(sceneMode==='photo'?'<div class="room5 scandi-cabinet" role="img" aria-label="Стеклянный кабинет исполнительного директора"></div>':'<div class="room5">'+office().replace(/<g class="staff" data-person="[123]"/g,'<g visibility="hidden"')+'</div>')+'<b id="directorStatus"></b><div class="row"><button onclick="queueView()">Все задачи</button><button class="lime" onclick="closeD();document.getElementById(\'taskInput\').focus()">Дать поручение</button></div>')
  signal()
 }
 function format5(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/^#{1,6} (.+)$/gm,'<b>$1</b>')}
