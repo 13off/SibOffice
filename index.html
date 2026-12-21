@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://dxbrhsefgxcaxzmrbfrb.supabase.co; img-src data:; base-uri 'none'; form-action 'none'"><title>Сибтехникс · Личный офис</title>
-<link rel="stylesheet" href="scandi-office.css?v=10">
+<link rel="stylesheet" href="office-room11.css"><link rel="stylesheet" href="office-people11.css">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#1c2b36;background:#f3f5f6;font:15px Arial,sans-serif;--ink:#1c2b36;--lime:#c0ef82;--line:#dee4e6;--muted:#60717d}button,input,textarea,select{font:inherit;color:inherit}button{background:white;border:1px solid var(--line);border-radius:11px;padding:11px 14px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}button:disabled{opacity:.5;cursor:default}button:hover:enabled{filter:brightness(.955);border-color:#94a6ad}svg{flex-shrink:0;vertical-align:middle}header,.row,.inline{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{height:74px;padding:0 3vw;background:white;border-bottom:1px solid var(--line)}.brand{font-size:18px;font-weight:900;letter-spacing:-.6px}.logo{background:var(--ink);border-radius:11px;width:40px;height:40px;display:flex;justify-content:center;align-items:end;gap:3px;padding-bottom:10px}.logo i{background:var(--lime);width:5px;height:11px;transform:skewY(-20deg)}i:nth-child(2){height:16px}i:nth-child(3){height:21px}.muted,small{color:var(--muted);font-size:13px;font-weight:400;line-height:1.55}.tag{border-left:1px solid #d6dcde;padding-left:14px;letter-spacing:.4px}.avatar{background:#e8ede7;border-radius:50%;width:39px;height:39px;display:grid;place-items:center;font-weight:bold}.light{background:transparent;border-color:transparent;padding:7px;font-size:14px}.dot{background:#4b9d65;display:inline-block;width:8px;height:8px;border-radius:50%}main{max-width:1700px;margin:0 auto;padding:24px 3vw;display:grid;grid-template-columns: minmax(0,1.9fr) minmax(375px,1fr);gap:20px}section{border:1px solid var(--line);border-radius:23px;background:#fff;overflow:hidden}.map{background:radial-gradient(#bac7cb85 .85px,transparent 1px) 0 0/19px 19px,#e6ecef;display:flex;flex-direction:column;justify-content:space-between}.top{padding:24px 26px 0}.over{font-size:11px;color:#5a6c76;letter-spacing:1.5px;font-weight:700;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1.3px}h2{font-size:23px;letter-spacing:-.7px}h3{font-size:17px;letter-spacing:-.3px}.stage{position:relative;width:100%;margin:auto;max-width:1060px}.stage>svg{width:100%;display:block;overflow:visible}.pin{position:absolute;transform:translate(-50%,-100%);box-shadow:0 4px 12px #2037401c;border:0;border-radius:20px;font-size:14px;padding:8px 14px}.pin:after{content:'';position:absolute;bottom:-4px;left:46%;background:inherit;width:10px;height:10px;transform:rotate(45deg)}.pin.active{color:var(--lime);background:var(--ink)}.active .dot{background:var(--lime)}.staff{cursor:pointer}.staff:hover{filter:brightness(1.09)}.breath{animation:move 3.9s infinite ease-in-out}.blink{animation:blink 5s infinite;transform-origin:center;transform-box:fill-box}@keyframes move{50%{transform:translateY(-3px)}}@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .team{display:grid;grid-template-columns:repeat(3,1fr);background:#ffffffef;padding:8px;border-radius:17px;margin:0 18px 18px;gap:4px}.team button{background:transparent;text-align:left;justify-content:flex-start;border:1px solid transparent;padding:12px}.team button.active{background:#eaf1f3;border-color:#dbe4e6}.team small{display:block;font-size:12px;margin-top:3px}.symbol{display:grid;place-items:center;background:#dae6ef;border-radius:12px;width:40px;height:40px;flex-shrink:0}.c1{background:#d6ecdf}.c2{background:#e5e3fa}
@@ -99,9 +99,44 @@ main{max-width:1700px;gap:18px}.map{background:#eeece7;border-color:#e2e0d9}.pan
 @media(max-width:520px){.scandi-mode .pin{font-size:10px;padding:4px 7px;gap:4px}.tools #sceneSwitch{font-size:10px;padding:5px}.tools #sceneSwitch svg{display:none}.top{gap:4px}.top .tools{gap:2px}.top h1{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.photo-courier,.photo-worker{animation:none!important}}
 
+/* Living open office: photo-realistic room + individually animated, transparent people. */
+.map:has(#floors button) .stage.scandi-mode{max-width:calc(100% - 24px);width:100%;margin:auto 12px;isolation:isolate;border-radius:16px;overflow:hidden}
+.office-life{position:relative;width:100%;aspect-ratio:3/2;background:#efede8 var(--open-room) center/100% 100% no-repeat;border-radius:16px;overflow:hidden;isolation:isolate}
+.agent11{position:absolute;width:var(--size);aspect-ratio:3/4;transform:translate(-50%,-100%);transition:left var(--travel,0ms) linear,top var(--travel,0ms) linear,width var(--travel,0ms) ease;z-index:3;pointer-events:none}
+.agent11.seated{z-index:1}
+.agent-body{display:block;position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent!important;padding:0;box-shadow:none!important;pointer-events:auto;cursor:pointer}
+.agent-body:hover{filter:brightness(1.02)!important}
+.agent-sprite{position:absolute;inset:0;background-image:var(--people);background-size:400% 200%;background-position:var(--column) 0%;background-repeat:no-repeat;transform-origin:50% 95%;transition:filter .25s;pointer-events:none}
+.seated .agent-sprite{background-position:var(--column) 100%}
+.face-left .agent-sprite{transform:scaleX(-1)}
+.agent-shadow{position:absolute;width:44%;height:5%;left:28%;bottom:3%;background:#64594645;border-radius:50%;filter:blur(3px);pointer-events:none}
+.seated .agent-shadow{opacity:0}
+.walking .agent-sprite{animation:walk11 .52s ease-in-out infinite}
+.walking.face-left .agent-sprite{animation:walkLeft11 .52s ease-in-out infinite}
+@keyframes walk11{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-3%) rotate(1.6deg)}}
+@keyframes walkLeft11{0%,100%{transform:scaleX(-1) translateY(0) rotate(-1.6deg)}50%{transform:scaleX(-1) translateY(-3%) rotate(1.6deg)}}
+.typing .agent-sprite{animation:type11 1.15s ease-in-out infinite}
+@keyframes type11{0%,100%{transform:rotate(-.3deg)}50%{transform:translateY(-.6%) rotate(.5deg)}}
+.coffee .agent-sprite,.talking .agent-sprite{animation:idle11 2.4s ease-in-out infinite}
+@keyframes idle11{0%,100%{transform:rotate(-.5deg)}50%{transform:translateY(-.7%) rotate(.8deg)}}
+.agent-label{pointer-events:auto;position:absolute;left:50%;top:-1%;transform:translate(-50%,-100%);width:max-content;max-width:190%;padding:5px 10px;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;border-radius:14px;background:#fffefa;color:#35443a;border:1px solid #e0e0d9;z-index:10;font-size:12px;box-shadow:0 2px 6px #34433129;white-space:nowrap;line-height:1.1}
+.agent-label .dot{width:7px;height:7px;background:#b7c0b9}.agent-label.active{background:#405344;color:white;border-color:#53675a}.agent-label.active .dot,.agent-label.working .dot{background:#c9e8a8}.agent-label.working{background:#4b6b49;color:white}
+.agent-label small{font-size:9px;line-height:1.15;color:inherit;flex:0 0 100%;text-align:center}.agent-label small:empty{display:none}
+.agent-prop{position:absolute;left:61%;top:43%;font-size:clamp(11px,1.3vw,20px);pointer-events:none;filter:drop-shadow(0 1px 1px #58443555)}
+.coffee .agent-prop{animation:cup11 3.2s ease-in-out infinite}
+@keyframes cup11{0%,15%,100%{transform:translate(0,0)}45%,65%{transform:translate(-25%,-165%)}}
+.talking .agent-prop{left:60%;top:10%;color:#52634b;background:#fffcf5;padding:4px 7px;border-radius:12px;font-size:11px;animation:chat11 1.8s ease-in-out infinite}
+@keyframes chat11{50%{opacity:.45;transform:translateY(-4px)}}
+.desk-cover{position:absolute;inset:0;background:var(--open-room) center/100% 100% no-repeat;z-index:2;pointer-events:none;display:none}
+.desk-cover.shown{display:block}
+.steam11{position:absolute;left:83.7%;top:29.9%;width:2%;height:5%;opacity:.25;pointer-events:none;background:radial-gradient(ellipse,#fff9,transparent 65%);animation:steam11 3s ease-in-out infinite}
+@keyframes steam11{0%{transform:translateY(0) scale(.5);opacity:0}40%{opacity:.4}100%{transform:translateY(-45%) scale(1.4);opacity:0}}
+@media(max-width:620px){.agent-label{font-size:10px;padding:4px 7px}.agent-label small{font-size:8px}.agent-label .dot{width:5px;height:5px}.agent-shadow{filter:blur(1px)}}
+@media(prefers-reduced-motion:reduce){.agent-sprite,.agent-prop,.steam11{animation:none!important}.agent11{transition:none!important}}
+
 </style>
-<header inert><div class="brand inline"><div class="logo"><i></i><i></i><i></i></div>СИБТЕХНИКС <span class="tag muted">Личный офис · Cloud 0.10</span></div><div class="inline"><button class="light" id="queueButton" onclick="queueView()" hidden>Очередь</button><button class="light" id="settings" onclick="settings()"></button><button class="light" onclick="cloudLogout()">Выйти</button></div></header>
-<main inert><section class="map"><div class="top row"><h1>Мой офис</h1><div class="inline tools"><button id="sceneSwitch" class="light" onclick="switchScene()">Схема</button><button class="light" onclick="journal()" id="journal"></button><button class="light" onclick="help()" id="help"></button></div></div><div id="floors"></div><div id="map" class="stage"></div><div class="team" id="team"></div><div id="activity"></div></section><section id="panel" class="panel"></section></main>
+<header inert><div class="brand inline"><div class="logo"><i></i><i></i><i></i></div>СИБТЕХНИКС <span class="tag muted">Личный офис · Cloud 0.11</span></div><div class="inline"><button class="light" id="queueButton" onclick="queueView()" hidden>Очередь</button><button class="light" id="settings" onclick="settings()"></button><button class="light" onclick="cloudLogout()">Выйти</button></div></header>
+<main inert><section class="map"><div class="top row"><h1>Мой офис</h1><div class="inline tools"><button class="light" onclick="journal()" id="journal"></button><button class="light" onclick="help()" id="help"></button></div></div><div id="floors"></div><div id="map" class="stage"></div><div class="team" id="team"></div><div id="activity"></div></section><section id="panel" class="panel"></section></main>
 <div id="access"><form onsubmit="cloudLogin(event)" class="access-card"><div class="brand inline"><div class="logo"><i></i><i></i><i></i></div>СИБТЕХНИКС</div><h2>Вход в личный офис</h2><p>Код владельца из окна Cloud.cmd на твоём компьютере.</p><input id="accessCode" type="password" maxlength="32" autocomplete="off" placeholder="Код владельца" required><button id="loginButton" class="action">Войти в офис →</button><small id="accessError" role="status"></small><small>Поручения и ответы передаются в зашифрованном виде.</small></form></div><dialog id="modal"></dialog><div role="status" id="toast"></div>
 <script>
 /*
@@ -164,7 +199,7 @@ async function cloudLogin(e){
  if(!/^[a-f0-9]{32}$/.test(value)){msg.textContent='Введи полный код из Cloud.cmd (32 символа).';return}
  cloudCode=value;cloudGeneration++;btn.disabled=true;msg.textContent='Проверяю связь…'
  try{
-  state=cloudSnapshot(await exchange({op:'list'}));connection=true;input.value='';document.getElementById('access').hidden=true;document.querySelector('main').inert=false;document.querySelector('header').inert=false;signal()
+  state=cloudSnapshot(await exchange({op:'list'}));connection=true;if($('delegate'))$('delegate').checked=state.active_roles===4;input.value='';document.getElementById('access').hidden=true;document.querySelector('main').inert=false;document.querySelector('header').inert=false;signal()
   if(!cloudVersion)toast('Подключён. Для всех функций обнови облачный мост.')
  }catch(err){cloudCode='';msg.textContent=err.message}finally{btn.disabled=false}
 }
@@ -792,8 +827,8 @@ function toast(msg){$('toast').textContent=msg;clearTimeout(timer);timer=setTime
 function dialog(title,body){let m=$('modal');m.classList.toggle('hrwide',body.includes('hrReview'));m.innerHTML='<form onsubmit="return false"><div class="row"><h2>'+title+'</h2><button class="light" type="button" aria-label="Закрыть" onclick="closeD()">'+I.X+'</button></div>'+body+'</form>';if(!m.open)m.showModal()}
 function closeD(){let render=!!$('hrReview');$('modal').close();$('modal').innerHTML='';if(render)paint()}
 function badge(){return '<span class="badge '+(demo?'demo':'')+'">'+(demo?'Пример':'Свои данные')+'</span>'}
-function help(){dialog('Как работает офис',(local?'<p>В четырёх отделах работают 16 специалистов. Выбирай исполнителя или используй автоподбор по тексту. Вкладка «Ассистент» отправляет поручение в Atomic Chat. Во вкладке «Инструменты» доступны ведомости, документы и готовые формы.</p><p>Поручения ИИ, памятки и расписания хранятся на компьютере без шифрования. Для удаления открой «Память» сотрудника. Расписание работает при запущенном сервере офиса. Ведомости и сканы автоматически в ИИ не попадают.</p>':'')+'<p>Выбери сотрудника на плане. Марк, Вера и Лев используют одну ведомость. Анна работает с файлами отдельно. Сначала можно проверить расчёт на примере.</p><div class="box block">'+team.slice(0,4).map(v=>'<strong>'+v[0]+' · '+v[1]+'</strong><p>'+v[4]+'</p>').join('')+'</div><p>Одна строка на человека за период с одной ставкой. Если ставка менялась, раздели периоды. В выплатах учти все суммы за тот же период. Налоги, удержания и прошлые долги в расчёт не входят.</p><p>Без сохранения в журнале данные ведомости исчезнут при обновлении страницы. Скачай Excel, чтобы сохранить результат. Для проверки компьютера открой настройки вверху.</p><button class="action" onclick="closeD()">Понятно '+I.Check+'</button>')}
-function pick(n,scroll=true){if(local){saveDraft();chat=n>=4||chat;floor=Math.floor(n/4)}id=n;orderText='';result=false;paint();if(scroll&&innerWidth<=900)$('panel').scrollIntoView({block:'nearest'})}
+function help(){dialog('Как работает офис',(local?'<p>В одном открытом офисе работают четыре специалиста. Выбирай исполнителя или используй автоподбор по тексту. Вкладка «Ассистент» отправляет поручение в Atomic Chat. Во вкладке «Инструменты» доступны ведомости, документы и готовые формы.</p><p>Поручения ИИ, памятки и расписания хранятся на компьютере без шифрования. Для удаления открой «Память» сотрудника. Расписание работает при запущенном сервере офиса. Ведомости и сканы автоматически в ИИ не попадают.</p>':'')+'<p>Выбери сотрудника на плане. Марк, Вера и Лев используют одну ведомость. Анна работает с файлами отдельно. Сначала можно проверить расчёт на примере.</p><div class="box block">'+team.slice(0,4).map(v=>'<strong>'+v[0]+' · '+v[1]+'</strong><p>'+v[4]+'</p>').join('')+'</div><p>Одна строка на человека за период с одной ставкой. Если ставка менялась, раздели периоды. В выплатах учти все суммы за тот же период. Налоги, удержания и прошлые долги в расчёт не входят.</p><p>Без сохранения в журнале данные ведомости исчезнут при обновлении страницы. Скачай Excel, чтобы сохранить результат. Для проверки компьютера открой настройки вверху.</p><button class="action" onclick="closeD()">Понятно '+I.Check+'</button>')}
+function pick(n,scroll=true){if(n>=4){toast('Этот сотрудник скрыт. История сохранена.');n=0}if(local){saveDraft();floor=0}id=n;orderText='';result=false;paint();if(scroll&&innerWidth<=900)$('panel').scrollIntoView({block:'nearest'})}
 function paint(){
  if(local){drawFloor();signal();if(chat)return compose()}
  const t=team[id],q=a.total
@@ -847,7 +882,7 @@ $('journal').innerHTML=I.History+' Журнал'
 $('modal').oncancel=e=>{if(scanBusy){e.preventDefault();return}$('modal').innerHTML='';if(local)saveDraft();paint()}
 function returnToData(){pick(id,false)}
 
-const levels=['Управление','Стройка','Снабжение','Поддержка']
+const levels=['Управление']
 const examples=['Сделай короткую сводку для Гены. За смену уложили 42 м³ бетона из 50 м³ по плану. Остаток перенесли на завтра.','Объясни, как проверить аванс 30% с учётом уже выданных денег.','Составь чек-лист для сверки табеля с выплатами.','Составь список документов для личного дела нового сотрудника.',...extra.map(t=>t[3])]
 const daysOfWeek=['Пн','Вт','Ср','Чт','Пт','Сб','Вс']
 const statusNames={paused:'Пауза',closed:'Завершено',running:'В работе',queued:'В очереди',done:'Готово',error:'Ошибка'}
@@ -866,28 +901,130 @@ function switchTab(mode){
 function tabs(){
  return '<div class="switch"><button class="'+(chat?'on':'')+'" onclick="switchTab(true)">'+I.Sparkles+' Ассистент</button><button class="'+(!chat?'on':'')+'" onclick="switchTab(false)">'+I.Table2+' Инструменты</button></div>'
 }
-const photoPins=[[83,25],[28,49],[35,32],[56,49]]
-const photoTargets=[[83,30],[28,54],[35,37],[56,54]]
-let sceneMode='photo'
-function switchScene(){
- sceneMode=sceneMode==='photo'?'live':'photo'
- shown=-1;walking=null;drawFloor();signal()
+// Four independently animated staff. Only real queue status represents actual work.
+const places11=[
+ {seat:[37.2,45.0],size:9.6,mask:'31.0% 40.1%,33.0% 36.1%,37.8% 36.0%,37.8% 35.5%,42.7% 34.6%,42.7% 39.1%,46.6% 35.7%,46.1% 43.1%,44.4% 49.9%,31.3% 48.1%'},
+ {seat:[57.6,47.3],size:9.6,mask:'51.0% 43.1%,52.3% 38.1%,57% 38%,57.2% 37.6%,62% 37.2%,62% 40.6%,65.9% 38.5%,65.1% 46.0%,64.3% 52.3%,51.1% 50.3%'},
+ {seat:[31.9,64.6],size:10.8,mask:'24.5% 59.5%,26.7% 54.5%,32.6% 54.4%,32.4% 54.0%,37.7% 53.1%,37.9% 58.2%,41.8% 54.4%,41.2% 63.6%,39.3% 70.0%,24.7% 68.2%'},
+ {seat:[53.8,68.1],size:10.8,mask:'46.2% 63.2%,48.1% 57.6%,54.0% 57.5%,54.2% 56.9%,59.6% 55.8%,59.6% 60.8%,63.5% 57.7%,62.5% 65.7%,61.3% 74.4%,46.3% 71.9%'}
+]
+const coffee11=[[81,45],[76,48]],chat11=[[70,59],[74,62]],aisle11=[46.7,51.7]
+let life11=[],handoff11='',lifeRunning11=false
+function lifeMarkup11(){
+ life11=places11.map((p,i)=>({i,pos:p.seat.slice(),mode:'desk',goal:'desk',end:0,next:Date.now()+2600+i*1900,waypoints:[],from:p.seat.slice(),to:p.seat.slice(),begin:0}))
+ return '<div class="office-life" aria-label="Открытый офис управления">'+life11.map((p,i)=>{
+ const v=places11[i],x=v.seat[0],y=v.seat[1]
+ return '<div class="desk-cover shown" id="deskCover'+i+'" style="clip-path:polygon('+v.mask+')"></div><div class="agent11 seated" id="actor'+i+'" data-person="'+i+'" style="left:'+x+'%;top:'+y+'%;--size:'+v.size+'%;--column:'+i*100/3+'%"><button class="agent-label" data-id="'+i+'" onclick="pick('+i+')" title="'+esc(team[i][1])+'"><span class="dot"></span>'+team[i][0]+'<small id="mood'+i+'"></small></button><button class="agent-body" onclick="pick('+i+')" aria-label="'+esc(team[i][0]+' · '+team[i][1])+'"><span class="agent-shadow"></span><span class="agent-sprite"></span><span class="agent-prop" id="prop'+i+'"></span></button></div>'
+ }).join('')+'<div class="steam11" aria-hidden="true"></div></div>'
 }
-function scandiScene(){
- return '<div class="scandi-frame" role="group" aria-label="Светлый офис">'+photoTargets.map((v,k)=>'<button class="photo-worker" data-person="'+k+'" style="left:'+v[0]+'%;top:'+v[1]+'%" aria-label="'+esc(team[floor*4+k][0])+'"></button>').join('')+'<div id="courier" class="photo-courier">'+I.ClipboardList+' Марк</div></div>'
+function position11(p,now){
+ if(p.end>now&&p.end>p.begin){
+  const t=(now-p.begin)/(p.end-p.begin)
+  return [p.from[0]+(p.to[0]-p.from[0])*t,p.from[1]+(p.to[1]-p.from[1])*t]
+ }
+ return p.to.slice()
 }
+function place11(p,target,now){
+ const el=$('actor'+p.i)
+ p.from=position11(p,now);p.to=target.slice();p.pos=target.slice()
+ p.begin=now;p.end=now+Math.max(500,Math.min(2600,Math.hypot(target[0]-p.from[0],target[1]-p.from[1])*63))
+ if(el){el.style.setProperty('--travel',p.end-now+'ms');el.style.setProperty('--size',(target[1]<52?10:11)+'%');el.style.left=target[0]+'%';el.style.top=target[1]+'%';el.classList.toggle('face-left',target[0]<p.from[0]-1)}
+}
+function look11(p){
+ const el=$('actor'+p.i),cover=$('deskCover'+p.i),mood=$('mood'+p.i),prop=$('prop'+p.i)
+ if(!el)return
+ const sitting=p.mode==='desk'||p.mode==='work'
+ el.classList.toggle('seated',sitting)
+ el.classList.toggle('walking',p.mode==='walk')
+ el.classList.toggle('typing',p.mode==='work')
+ el.classList.toggle('coffee',p.mode==='coffee')
+ el.classList.toggle('talking',p.mode==='chat'||p.mode==='handoff')
+ if(cover)cover.classList.toggle('shown',sitting)
+ if(mood){const text={desk:'',work:'Работает',coffee:'Кофе',chat:'Общение',handoff:'Передача поручения',walk:''}[p.mode]||'';if(mood.textContent!==text)mood.textContent=text}
+ if(prop)prop.textContent=p.mode==='coffee'?'☕':p.mode==='chat'||p.mode==='handoff'?'•••':''
+}
+function path11(p,target,now){
+ const current=position11(p,now)
+ // Central cross-aisle and unobstructed right-hand aisle; avoid furniture.
+ const path=[]
+ const atDesk=p.mode==='desk'||p.mode==='work'
+ if(atDesk){const sx=p.i%2===0?places11[p.i].seat[0]+9:places11[p.i].seat[0]+10;path.push([sx,current[1]-3])}
+ if(Math.abs(target[0]-current[0])>16&&target[0]>67){path.push([66.9,51.5])}
+ else if(current[0]>67&&target[0]<66){path.push([66.9,51.5])}
+ if(target[0]<65&&Math.abs(current[0]-target[0])>10){path.push([target[0]+(p.i%2===0?9:10),target[1]-3])}
+ path.push(target)
+ return path.filter((v,i)=>i===path.length-1||Math.hypot(v[0]-current[0],v[1]-current[1])>2)
+}
+function trip11(p,target,goal,now,hold=0){
+ p.waypoints=path11(p,target,now)
+ p.goal=goal;p.hold=hold;p.mode='walk'
+ look11(p);place11(p,p.waypoints.shift(),now)
+}
+function settle11(p,now){
+ p.mode=p.goal
+ p.next=now+(p.hold||((p.mode==='desk')?7000+p.i*900:5000+p.i*650))
+ p.hold=0
+ const el=$('actor'+p.i)
+ if(el&&(p.mode==='desk'||p.mode==='work')){el.style.setProperty('--size',places11[p.i].size+'%');el.classList.remove('face-left')}
+ look11(p)
+}
+function lifeUpdate11(now=Date.now()){
+ if(!life11.length||!$('actor0'))return
+ const active=state.jobs.filter(j=>j.state==='running')
+ const busy=new Set(active.map(j=>j.stage??j.agent).filter(n=>n<4))
+ const delegation=active.find(j=>j.agent===0&&(j.stage??0)>0&&(j.stage??0)<4)
+ const key=delegation?delegation.id+'-'+delegation.stage:''
+ // A real delegation starts one short visit by Mark; actual colleague stays at desk.
+ if(key&&key!==handoff11&&!busy.has(0)){
+  const q=life11[0],target=places11[delegation.stage].seat
+  trip11(q,[Math.min(target[0]+10,71),target[1]-3],'handoff',now,2800)
+ }
+ handoff11=key
+ for(const p of life11){
+  const working=busy.has(p.i),seat=places11[p.i].seat
+  if(working&&p.goal!=='work'){
+   if(p.mode==='desk'){p.goal='work';p.mode='work';look11(p)}
+   else trip11(p,seat,'work',now)
+  }
+  if(!working&&p.goal==='work'){
+   p.goal='desk'
+   if(p.mode==='work'){p.mode='desk';p.next=now+4500;look11(p)}
+  }
+  if(p.mode==='walk'){
+   if(now>=p.end){
+    if(p.waypoints.length)place11(p,p.waypoints.shift(),now)
+    else settle11(p,now)
+   }
+   continue
+  }
+  if(working)continue
+  if(now<p.next)continue
+  if(p.mode==='coffee'||p.mode==='chat'||p.mode==='handoff'){
+   trip11(p,seat,'desk',now,7000+p.i*700);continue
+  }
+  // Alternate a shared conversation and coffee trips without fabricating task text.
+  const occupied=life11.filter(q=>q.i!==p.i&&(q.goal==='coffee'||q.goal==='chat'))
+  if(occupied.length>=2){p.next=now+2800;continue}
+  const wantsChat=occupied.some(q=>q.goal==='chat')||((p.round||0)+p.i)%3===1
+  const group=wantsChat?chat11:coffee11,goal=wantsChat?'chat':'coffee'
+  const used=life11.filter(q=>q.i!==p.i&&q.goal===goal).length
+  if(used>=2){p.next=now+2500;continue}
+  p.round=(p.round||0)+1
+  trip11(p,group[used],goal,now,goal==='chat'?7800:5500)
+ }
+}
+function lifeTimer11(){
+ if(!document.hidden&&cloudCode)lifeUpdate11()
+ setTimeout(lifeTimer11,250)
+}
+
 function drawFloor(){
- const start=floor*4
- if(shown!==floor){
-  shown=floor
-  $('floors').innerHTML='<button onclick="cabinet5()">Кабинет</button><small id="handoff5"></small>'+levels.map((x,i)=>'<button class="'+(floor===i?'on':'')+'" onclick="pick('+(i*4)+',false)">'+x+'</button>').join('')
-  const group=team.slice(start,start+4)
-  const photo=sceneMode==='photo'
-  $('map').classList.toggle('scandi-mode',photo)
-  if($('sceneSwitch'))$('sceneSwitch').textContent=photo?'Схема':'Интерьер'
-  $('map').innerHTML=(photo?scandiScene():office(floor))+group.map((v,k)=>'<button data-id="'+(k+start)+'" class="pin" style="left:'+(photo?photoPins[k][0]:team[k][6])+'%;top:'+(photo?photoPins[k][1]:team[k][7])+'%" onclick="pick('+(k+start)+')"><span class="dot"></span>'+v[0]+'</button>').join('')
-  document.querySelectorAll('[data-person]').forEach(g=>g.onclick=()=>pick(start+(+g.dataset.person)))
-  $('team').innerHTML=group.map((v,k)=>'<button data-id="'+(k+start)+'" onclick="pick('+(k+start)+')"><span class="symbol c'+k+'">'+I[v[2]]+'</span><span>'+v[0]+'<small>'+v[1]+'</small></span></button>').join('')
+ if(shown!==0){
+  shown=0;floor=0
+  $('floors').innerHTML='<button class="on" onclick="pick(0,false)">Управление</button><small id="handoff5"></small>'
+  $('map').classList.add('scandi-mode')
+  $('map').innerHTML=lifeMarkup11()
+  $('team').innerHTML=team.slice(0,4).map((v,k)=>'<button data-id="'+k+'" onclick="pick('+k+')"><span class="symbol c'+k+'">'+I[v[2]]+'</span><span>'+v[0]+'<small>'+v[1]+'</small></span></button>').join('')
  }
  document.querySelectorAll('[data-id]').forEach(b=>{b.classList.toggle('active',+b.dataset.id===id);b.setAttribute('aria-pressed',+b.dataset.id===id)})
 }
@@ -914,35 +1051,14 @@ function signal(){
  const hint=connection?state.note:'Нет связи с ПК. Проверь Start.cmd и Cloud.cmd.'
  put('warning',ready()?'':'<button class="note" onclick="settings()">'+esc(hint||'Проверяю соединение…')+'</button>')
  put('activity','<button onclick="queueView()"><span class="inline"><span class="dot '+(running?'pulse':ready()?'':'off')+'"></span>'+
- (running?team[running.agent][0]+' · '+esc(running.phase||'Запуск'):active.length?'Ожидают запуска':ready()?'Модель доступна':'Проверить очередь')+'</span><span>'+(active.length?'В очереди · '+active.filter(j=>j.state==='queued').length:last?metrics(last):'16 сотрудников')+'</span></button>')
+ (running?team[running.agent][0]+' · '+esc(running.phase||'Запуск'):active.length?'Ожидают запуска':ready()?'Модель доступна':'Проверить очередь')+'</span><span>'+(active.length?'В очереди · '+active.filter(j=>j.state==='queued').length:last?metrics(last):'4 сотрудника')+'</span></button>')
  document.querySelectorAll('[data-id]').forEach(b=>{
   let j=active.find(j=>(j.state==='running'?(j.stage??j.agent):j.agent)===+b.dataset.id)
   b.classList.toggle('working',j?.state==='running')
   b.classList.toggle('waiting',j?.state==='queued')
   b.title=j?statusNames[j.state]:''
  })
- document.querySelectorAll('[data-person]').forEach(g=>g.classList.toggle('busy',running?.agent===floor*4+(+g.dataset.person)))
- const courier=$('courier')
- if(courier&&running&&floor===Math.floor(running.agent/4)&&walking!==running.id+'-'+running.agent){
-  walking=running.id+'-'+running.agent
-  courier.classList.remove('deliver')
-  const target=photoTargets[running.agent%4]
-  if(sceneMode==='photo'){
-   const job=state.jobs.find(j=>j.id===running.id)
-   const delegated=job?.agent===0&&running.agent!==0
-   if(delegated){
-    courier.style.setProperty('--sx',floor===0?'79%':'51%')
-    courier.style.setProperty('--sy',floor===0?'34%':'77%')
-    courier.style.setProperty('--dx',target[0]+'%')
-    courier.style.setProperty('--dy',target[1]+'%')
-    void courier.getBoundingClientRect()
-    courier.classList.add('deliver')
-   }
-  }else{
-   void courier.getBoundingClientRect()
-   courier.classList.add('deliver')
-  }
- }
+ lifeUpdate11()
  if($('recent')){
   let jobs=state.jobs.filter(j=>j.agent===id).slice(0,3)
   put('recent',jobs.length?jobs.map(jobRow).join(''):'<p class="empty">Здесь появятся ответы. Пока модель работает, можно дать следующее поручение.</p>')
@@ -973,7 +1089,7 @@ async function sync(data){
  let token=++seq
  try{
   let next=await api(data)
-  if(cloudCode&&(token===seq||data&&data.op!=='refresh')){state=next;connection=true;signal()}
+  if(cloudCode&&(token===seq||data&&data.op!=='refresh')){const prior=state.active_roles;state=next;connection=true;if(prior!==state.active_roles&&$('delegate'))$('delegate').checked=state.active_roles===4;signal()}
   return true
  }catch(e){
   if(token===seq){
@@ -992,7 +1108,7 @@ function compose(){
  let t=team[id],draft=drafts[id]||{text:'',history:true}
  $('panel').className='panel assistant'
  $('panel').innerHTML=tabs()+'<div class="row"><div class="inline"><div class="symbol c'+(id%4)+'">'+I[t[2]]+'</div><div><h2>'+t[0]+'</h2><small>'+t[1]+'</small></div></div><button class="light" onclick="notes()">'+I.BookOpen+' Память</button></div>'+
- (id===0?'<label class="inline remember"><input type="checkbox" checked id="delegate">Марк распределяет работу между отделами</label>':'')+
+ (id===0?'<label class="inline remember"><input type="checkbox" '+(state.active_roles===4?'checked':'')+' id="delegate">Марк распределяет работу между сотрудниками</label>':'')+
  '<div class="row"><label class="inline remember"><input type="checkbox" id="knowledge">Поиск по индексу</label><button class="plain" onclick="storage5()">Данные и уведомления</button></div><div class="muted">Для сводки из PostgreSQL напиши «Отчёт по Прорабке», компанию и месяцы. Охват — все объекты.</div>'+
  '<div id="warning"></div><div class="block"><div class="row"><h3>Поручение</h3><button class="plain" onclick="suggestAgent()">Подобрать сотрудника</button></div>'+
  '<textarea id="taskInput" data-agent="'+id+'" rows="5" spellcheck="false" maxlength="6000" placeholder="'+esc(examples[id])+'" aria-label="Текст поручения">'+esc(draft.text)+'</textarea>'+
@@ -1020,7 +1136,8 @@ function suggestAgent(){
  let q=$('taskInput').value.trim()
  if(!q)return toast('Сначала введи поручение.')
  const rules=[/сводк|для ген[ыи]|руководител/i,/зарплат|аванс|начисл|расч[её]т выплат|остат.*выплат/i,/переплат|аудит|сверк|дубл/i,/кадр|личн.*дел|оформ.*работник/i,/бригад|план.*смен|прораб/i,/пто|исполнительн|черт[её]ж/i,/смет|расцен/i,/безопасн|охран.*труд|инструктаж/i,/снабж|закуп|заявк.*материал/i,/трансфер|доставк|логист|билет/i,/склад|выдач.*инструмент/i,/качеств|при[её]мк|дефект/i,/договор|юрист|правов/i,/бюджет|финанс|кассов|плат[её]жн/i,/ваканси|подбор|собеседован/i,/письм|записк|протокол/i]
- let n=[2,12,15,14,7,5,6,10,11,8,9,13,3,1,0,4].find(i=>rules[i].test(q))??0
+ const found=[2,12,15,14,7,5,6,10,11,8,9,13,3,1,0,4].find(i=>rules[i].test(q))??0
+ let n=[0,1,2,3,0,0,1,2,1,0,1,2,2,1,3,0][found]
  if(n===id)return toast('По тексту подходит текущий сотрудник.')
  if(drafts[n]?.text&&drafts[n].text!==q&&!confirm('Заменить черновик у сотрудника '+team[n][0]+'?'))return
  drafts[n]={text:q,history:$('remember').checked};$('taskInput').value='';pick(n,false)
@@ -1029,6 +1146,7 @@ async function sendJob(repeat=false){
  if(submitting)return
  let task=$('taskInput').value.trim()
  if(!task)return toast('Введи поручение или вставь пример.')
+ if(id===0&&$('delegate')?.checked&&state.active_roles!==4)return alert('Чтобы Марк распределял задачи только между четырьмя сотрудниками, установи обновление 0.11 на ПК. Пока можно поручить задачу Марку напрямую, сняв галочку.')
  if(!ready()&&(repeat||!cloudCode||!state.model)){if(repeat)closeD();return settings()}
  const agent=id,payload={knowledge:!!$('knowledge')?.checked,delegate:!!$('delegate')?.checked,op:repeat?'schedule':'new',task,agent,model:state.model,history:$('remember').checked}
  if(repeat){payload.week=+$('week').value;payload.clock=$('clock').value}
@@ -1149,12 +1267,8 @@ if(local){
  connection=false
  paint()
  poll()
+ lifeTimer11()
 }else paint()
-function cabinet5(){
- saveDraft();chat=true;pick(0,false)
- dialog('Марк · исполнительный директор',(sceneMode==='photo'?'<div class="room5 scandi-cabinet" role="img" aria-label="Стеклянный кабинет исполнительного директора"></div>':'<div class="room5">'+office().replace(/<g class="staff" data-person="[123]"/g,'<g visibility="hidden"')+'</div>')+'<b id="directorStatus"></b><div class="row"><button onclick="queueView()">Все задачи</button><button class="lime" onclick="closeD();document.getElementById(\'taskInput\').focus()">Дать поручение</button></div>')
- signal()
-}
 function format5(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/^#{1,6} (.+)$/gm,'<b>$1</b>')}
 function controls5(j){
  const buttons={running:['pause','amend','finish'],queued:['urgent','pause','amend','finish'],paused:['resume','amend','finish'],closed:['resume'],error:['resume','amend','finish']}[j.state]||[]
